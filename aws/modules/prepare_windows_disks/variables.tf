@@ -67,12 +67,6 @@ variable "data_disk_size" {
   }
 }
 
-variable "expected_account" {
-  description = "When set, verify completed disk preparation and match the configured account without changing the disks."
-  type        = string
-  default     = null
-}
-
 variable "expected_snapshot_id" {
   description = "Expected AMI /dev/sdf snapshot ID for infrastructure disk preparation."
   type        = string

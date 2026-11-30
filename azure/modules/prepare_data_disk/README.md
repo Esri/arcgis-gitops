@@ -20,8 +20,10 @@ The deployment script:
 4. Matches the OS and data disk identity records, then replaces only the recorded
    local SID in owners and DACL entries across the verified volume. It binds the
    disk to the VM's unique identity. Nonlocal accounts are verified but unchanged.
-   The application apply checks the completion marker and configured account
-   before starting bootstrap.
+
+The application apply does not verify that preparation completed or that its
+configured service account matches the image account. Complete infrastructure
+preparation and ensure the accounts match before applying the application.
 
 ## Requirements
 
@@ -70,7 +72,9 @@ None.
 | enterprise_id | ArcGIS Enterprise ID | `string` | n/a | yes |
 | machine_roles | List of machine roles | `list(string)` | n/a | yes |
 | vm_resource_id | Exact Azure VM resource ID | `string` | n/a | yes |
-| expected_account | Configured application account for read-only verification mode | `string` | `null` | no |
+
+The former `expected_account` input and standalone verification-only switches
+are no longer supported; external callers using them must be updated.
 
 ## Outputs
 

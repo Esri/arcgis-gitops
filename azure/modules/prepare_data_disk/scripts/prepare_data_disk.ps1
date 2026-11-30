@@ -81,18 +81,6 @@ public static class ArcGISDrivePaths {
 }
 '@
 }
-if ($EncodedExpectedAccount) {
-    $partition = Get-Partition -DriveLetter D
-    $volume = $partition | Get-Volume
-    if ($partition.DiskNumber -ne $disk.Number -or $volume.FileSystemType -ne 'NTFS' -or
-        [ArcGISDrivePaths]::GetTarget('D:') -ne (Get-VolumeTarget $volume)) {
-        throw 'The prepared disk does not match the mounted D: volume.'
-    }
-    $account = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($EncodedExpectedAccount))
-    Invoke-ArcGISImageSidReconciliation -VerifyOnly -ExpectedAccount $account -Role application `
-        -DeploymentDisk $disk.UniqueId -Machine (Get-ArcGISAzureVmId) -Partition $partition.Guid -VolumePath $volume.Path
-    return
-}
 if ($disk.IsOffline) {
     Write-Output "Bringing the identified LUN 0 disk $($disk.Number) online for partition inspection."
     Set-Disk -Number $disk.Number -IsOffline $false

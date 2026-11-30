@@ -68,15 +68,12 @@ locals {
         ExpectedSizeGiB = ${var.data_disk_size}
         ImageRole = '${var.image_role}'
         AllowDataDiskRebind = ${var.allow_data_disk_rebind ? "$true" : "$false"}
-        EncodedExpectedAccount = '${base64encode(coalesce(var.expected_account, "-"))}'
       }
       Invoke-ArcGISDataDisk @diskArgs -PreflightOnly
-      if ('${var.expected_account == null ? "false" : "true"}' -eq 'false') {
-        & {
+      & {
     ${file("${path.module}/scripts/prepare_os_disk.ps1")}
-        } -ExpectedSizeGiB ${var.os_disk_size}
-      }
-      Invoke-ArcGISDataDisk @diskArgs ${var.expected_account == null ? "" : "-VerifyOnly"}
+      } -ExpectedSizeGiB ${var.os_disk_size}
+      Invoke-ArcGISDataDisk @diskArgs
       ${var.fileserver_private_dns == null ? "" : "& {\n${var.fileserver_registry_script}\n} -EncodedPrivateDns '${base64encode(coalesce(var.fileserver_private_dns, "-"))}'"}
       exit 0
     } catch {

@@ -20,8 +20,6 @@
 #   -ImageRole: The role of the image ('application' or 'fileserver').
 #   -InstanceId: The identifier of the current EC2 instance.
 #   -PreflightOnly: If specified, only performs preflight checks without making changes.
-#   -VerifyOnly: If specified, only verifies the disk without making changes.
-#   -EncodedExpectedAccount: The expected service account for the image, encoded as a string.
 param(
     [Parameter(Mandatory = $true)]
     [ValidatePattern('^vol-[0-9a-f]+$')]
@@ -36,9 +34,7 @@ param(
     [ValidatePattern('^i-[0-9a-f]+$')]
     [string]$InstanceId,
     [switch]$PreflightOnly,
-    [switch]$VerifyOnly,
-    [switch]$AllowDataDiskRebind,
-    [string]$EncodedExpectedAccount
+    [switch]$AllowDataDiskRebind
 )
 
 $ErrorActionPreference = 'Stop'
@@ -110,18 +106,6 @@ public static class ArcGISDrivePaths {
     }
 }
 '@
-}
-if ($VerifyOnly) {
-    $partition = Get-Partition -DriveLetter D
-    $volume = $partition | Get-Volume
-    if ($partition.DiskNumber -ne $disk.Number -or $volume.FileSystemType -ne 'NTFS' -or
-        [ArcGISDrivePaths]::GetTarget('D:') -ne (Get-VolumeTarget $volume)) {
-        throw 'The prepared disk does not match the mounted D: volume.'
-    }
-    $account = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($EncodedExpectedAccount))
-    Invoke-ArcGISImageSidReconciliation -VerifyOnly -ExpectedAccount $account -Role $ImageRole `
-        -DeploymentDisk $VolumeId -Machine $InstanceId -Partition $partition.Guid -VolumePath $volume.Path
-    return
 }
 if ($disk.IsOffline) { Set-Disk -Number $disk.Number -IsOffline $false }
 $inventory = Get-DriveInventory

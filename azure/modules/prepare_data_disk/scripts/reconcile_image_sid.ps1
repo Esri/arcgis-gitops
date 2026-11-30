@@ -244,9 +244,7 @@ function Invoke-ArcGISImageSidReconciliation {
         [string]$Machine,
         [guid]$Partition,
         [string]$VolumePath,
-        [switch]$Restore,
-        [switch]$VerifyOnly,
-        [string]$ExpectedAccount
+        [switch]$Restore
     )
     $paths = Get-ArcGISIdentityPaths
     $raw = Get-ArcGISImageRecord $paths.os
@@ -265,9 +263,6 @@ function Invoke-ArcGISImageSidReconciliation {
     } else {
         $current = Get-ArcGISAccountIdentity $record.account
         if ($current.kind -ne $record.kind) { throw 'The service account identity type changed.' }
-        if ($ExpectedAccount -and (Get-ArcGISAccountIdentity $ExpectedAccount).sid -ne $current.sid) {
-            throw 'The configured service account does not match the account recorded in the image.'
-        }
         $source = [Security.Principal.SecurityIdentifier]::new($record.sid)
         $target = [Security.Principal.SecurityIdentifier]::new($current.sid)
         if ($record.kind -eq 'nonlocal' -and $source -ne $target) { throw 'The nonlocal service account SID changed.' }
@@ -295,7 +290,7 @@ function Invoke-ArcGISImageSidReconciliation {
                 }
             }
         } else {
-            if ($VerifyOnly -or $Restore -or (Test-Path -LiteralPath $journalPath) -or (Test-Path -LiteralPath $successPath)) {
+            if ($Restore -or (Test-Path -LiteralPath $journalPath) -or (Test-Path -LiteralPath $successPath)) {
                 throw 'The deployment binding is missing. Complete infrastructure disk preparation before configuring ArcGIS.'
             }
             Write-ArcGISIdentityFile $bindingPath ($binding | ConvertTo-Json -Compress)
@@ -303,11 +298,6 @@ function Invoke-ArcGISImageSidReconciliation {
         if ($record.kind -eq 'none' -or $source -eq $target) {
             if ($Restore) { throw 'No SID was replaced on this disk.' }
             Write-Output "No SID replacement needed for '$($record.kind)' image identity."
-            return
-        }
-        if ($VerifyOnly) {
-            Assert-ArcGISIdentityPath $successPath
-            if ((Get-Content -LiteralPath $successPath -Raw) -cne $target.Value) { throw 'Unexpected verification marker.' }
             return
         }
         Initialize-ArcGISDescriptorApi

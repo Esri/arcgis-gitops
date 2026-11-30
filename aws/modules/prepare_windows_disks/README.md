@@ -58,7 +58,9 @@ None.
 | log_to_apply | Replay S3 command output during apply | `bool` | `false` | no |
 | fileserver_private_dns | Private DNS alias for observable file-server registry setup | `string` | `null` | no |
 | fileserver_registry_script | Module-local registry setup script supplied by the file-server module | `string` | `""` | no |
-| expected_account | Configured application account for read-only verification mode | `string` | `null` | no |
+
+The former `expected_account` input and standalone verification-only switches
+are no longer supported; external callers using them must be updated.
 
 Parent modules retain their EBS-type-specific size restrictions. Guest
 partition-table and NTFS limits still apply; large MBR OS disks are rejected,
@@ -96,9 +98,11 @@ update both Packer copies when changing `image_identity.ps1`.
 Infrastructure validates the attached volume's source snapshot and matches the
 protected `%SystemRoot%\ArcGIS-ImageIdentity\service-account.json` to its copy on the
 data disk, including the GPT partition ID. The first repair binds the data volume
-to the EC2 instance and the source/target SIDs. Callers that set `expected_account`
-verify preparation and the configured account without resizing or repairing disks.
-The recorded local account must already exist on the VM. Nonlocal SIDs remain
+to the EC2 instance and the source/target SIDs. The application apply does not
+verify that preparation completed or that its configured service account matches
+the image account. Complete infrastructure preparation and ensure the accounts
+match before applying the application. The recorded local account must already
+exist on the VM. Nonlocal SIDs remain
 unchanged if verified, and the standard file-server image records no account.
 For standard file-server images, an existing deployment binding is not reused
 for SID changes and does not block a new VM or restored data attachment.

@@ -36,3 +36,8 @@ variable "machine_roles" {
   description = "List of machine roles"
   type        = list(string)
 }
+
+variable "vm_resource_id" {
+  description = "Exact Azure virtual machine resource ID in the selected role."
+  type        = string
+}

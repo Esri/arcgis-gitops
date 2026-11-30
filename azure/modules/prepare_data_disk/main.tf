@@ -36,6 +36,13 @@ resource "null_resource" "prepare" {
       JSON_PARAMETERS = base64encode(jsonencode({}))
     }
 
-    command = "python -m az_run_shell_script -s ${var.enterprise_id} -d ${var.deployment_id} -m ${join(",", var.machine_roles)} -f ${path.module}/scripts/prepare_data_disk.ps1 -v ${data.azurerm_key_vault.enterprise_vault.name}"
+    command = join(" ", [
+      "python -u -m az_run_shell_script --stream-output -s ${var.enterprise_id} -d ${var.deployment_id} -m ${join(",", var.machine_roles)}",
+      "--vm-resource-id \"${var.vm_resource_id}\"",
+      "--prepend \"${path.module}/scripts/image_identity.ps1\"",
+      "--prepend \"${path.module}/scripts/replace_sid_in_descriptor.ps1\"",
+      "--prepend \"${path.module}/scripts/reconcile_image_sid.ps1\"",
+      "-f \"${path.module}/scripts/prepare_data_disk.ps1\" -v ${data.azurerm_key_vault.enterprise_vault.name}"
+    ])
   }
 }

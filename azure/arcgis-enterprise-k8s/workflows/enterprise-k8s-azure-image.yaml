@@ -44,7 +44,7 @@ jobs:
           COPY_DOCKER_HUB_IMAGES=$(jq -r '.copy_docker_hub_images // false' "$CONFIG_FILE")
           if [ "$COPY_DOCKER_HUB_IMAGES" == "true" ]; then
             ENTERPRISE_ID=$(jq -er '.enterprise_id' "$CONFIG_FILE")
-            ARCGIS_VERSION=$(jq -er '.arcgis_version' "$CONFIG_FILE")
+            ARCGIS_VERSION=$(jq -er '.image_version' "$CONFIG_FILE")
             MANIFEST_PATH=./manifests/$ARCGIS_VERSION.dat
             if [ ! -f "$MANIFEST_PATH" ]; then
               echo "Manifest not found for ArcGIS version $ARCGIS_VERSION: $MANIFEST_PATH" >&2

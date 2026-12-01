@@ -49,7 +49,7 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends skopeo
             skopeo --version
-            ARCGIS_VERSION=$(jq -r '.arcgis_version' $CONFIG_FILE)
+            ARCGIS_VERSION=$(jq -r '.image_version' $CONFIG_FILE)
             export CONTAINER_REGISTRY_ORG=$(jq -r '.container_registry_org' $CONFIG_FILE)
             export ECR_REPOSITORY_PREFIX=$(jq -r '.ecr_repository_prefix' $CONFIG_FILE)
             echo "ArcGIS Enterprise version: $ARCGIS_VERSION"

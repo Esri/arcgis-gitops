@@ -48,7 +48,7 @@ Required IAM policies:
 
 Instructions:
 
-1. Change "arcgis_version" property in the config file to the required ArcGIS Enterprise on Kubernetes version.
+1. Change "image_version" property in the config file to the required ArcGIS Enterprise on Kubernetes image version.
 2. Commit the changes to the Git branch and push the branch to GitHub.
 3. Run enterprise-k8s-aws-image workflow using the branch.
 

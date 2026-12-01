@@ -15,7 +15,9 @@
 # The script verifies the enterprise configuration. In particular the script checks that:
 # - The enterprise index file exists and is valid JSON.
 # - The enterprise_id is set and the same in all the config files of the enterprise.
-# - The values of attributes are the same across all the deployment's config files.
+# - The values of arcgis_version, enterprise_id, deployment_id, and run_as_user
+#   are the same across all the deployment's config files.
+# - Image disk sizes are less than or equal to the corresponding infrastructure disk sizes.
 # - The values of attributes are set and not placeholders (e.g., <value>).
 # - The files referenced by properties specified by FILE_PATH_PROPERTIES array exist.
 
@@ -24,31 +26,19 @@ import os
 import argparse
 
 
-# The properties that are skipped during the integrity check.
-# Disk, compute, and operation-specific settings may differ within a config directory.
-SKIP_PROPERTIES = [
-    "root_volume_size",
-    "instance_type",
+# The properties that must have the same value across a config directory.
+INTEGRITY_PROPERTIES = [
+    "arcgis_version",
+    "enterprise_id",
+    "deployment_id",
+    "run_as_user"
+]
+
+# Image disk properties that must not exceed infrastructure disk properties.
+DISK_SIZE_PROPERTIES = [
     "os_disk_size",
-    "os_disk_type",
-    "os_disk_iops",
-    "os_disk_throughput",
     "data_disk_size",
-    "data_disk_type",
-    "data_disk_iops",
-    "data_disk_throughput",
-    "fileserver_data_disk_size",
-    "fileserver_data_disk_type",
-    "fileserver_data_disk_iops",
-    "fileserver_data_disk_throughput",
-    "fileserver_data_disk_size_gb",
-    "fileserver_data_disk_storage_account_type",
-    "staging_volume_size",
-    "staging_volume_class",
-    "vm_size",
-    "execution_timeout",
-    "backup_restore_mode",
-    "subnet_id"
+    "fileserver_data_disk_size"
 ]
 
 # The properties that are checked for file existence.
@@ -66,7 +56,7 @@ FILE_PATH_PROPERTIES = [
 # Checks if a file exists at the given path.
 # Replaces '~' with the user's home directory if present.
 def file_exists(file_path):
-    return os.path.isfile(file_path.replace('~', os.getenv('HOME')))
+    return os.path.isfile(os.path.expanduser(file_path))
 
 
 # Checks for missing values (placeholders) of required properties in the configuration files.
@@ -119,10 +109,13 @@ def check_integrity(config_dir):
     combined_config = {}
     
     for file_name in os.listdir(config_dir):
+        if not file_name.endswith('.json'):
+            continue
+
         with open(os.path.join(config_dir, file_name), 'r') as cf:
             config_properties = json.load(cf)
             for (key, value) in config_properties.items():
-                if key in SKIP_PROPERTIES:
+                if key not in INTEGRITY_PROPERTIES:
                     continue
                 if key in combined_config:
                     if combined_config[key]['value'] != value:
@@ -134,6 +127,45 @@ def check_integrity(config_dir):
                         'file_name': file_name
                     }
     
+    return ret
+
+
+# Checks image disk sizes against the corresponding infrastructure disk sizes.
+# Returns true if every configured image disk size is less than or equal to the
+# corresponding infrastructure disk size, false otherwise.
+def check_disk_sizes(config_dir):
+    ret = True
+    image_config_path = os.path.join(config_dir, 'image.vars.json')
+    infrastructure_config_path = os.path.join(config_dir, 'infrastructure.tfvars.json')
+
+    if not os.path.isfile(image_config_path) or not os.path.isfile(infrastructure_config_path):
+        return ret
+
+    with open(image_config_path, 'r') as image_file:
+        image_config = json.load(image_file)
+
+    with open(infrastructure_config_path, 'r') as infrastructure_file:
+        infrastructure_config = json.load(infrastructure_file)
+
+    for property_name in DISK_SIZE_PROPERTIES:
+        if property_name not in image_config:
+            continue
+
+        image_size = image_config[property_name]
+        if property_name not in infrastructure_config:
+            ret = False
+            print(f"ERROR(6): Missing \"{property_name}\" in {infrastructure_config_path}.")
+            continue
+
+        infrastructure_size = infrastructure_config[property_name]
+        if (not isinstance(image_size, (int, float)) or isinstance(image_size, bool) or
+                not isinstance(infrastructure_size, (int, float)) or isinstance(infrastructure_size, bool)):
+            ret = False
+            print(f"ERROR(7): Invalid numeric value for \"{property_name}\" in {image_config_path} or {infrastructure_config_path}.")
+        elif image_size > infrastructure_size:
+            ret = False
+            print(f"ERROR(8): Invalid disk size for \"{property_name}\" in {image_config_path}. The image value \"{image_size}\" must be less than or equal to the infrastructure value \"{infrastructure_size}\".")
+
     return ret
 
 
@@ -193,6 +225,9 @@ def verify_enterprise_config(enterprise_index_path):
             ret = False
         
         if not check_integrity(config_dir):
+            ret = False
+
+        if not check_disk_sizes(config_dir):
             ret = False
     
     return ret

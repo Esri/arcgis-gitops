@@ -35,7 +35,7 @@ The `manifests` directory contains the Esri-published JSON version manifests. Wh
 In `config/azure/arcgis-enterprise-k8s/image.vars.json`, set:
 
 * `copy_docker_hub_images`: `true` to enable direct copying; the default `false` preserves the existing cache-only behavior. This flag does not create, disable, or remove Terraform-managed ACR cache rules.
-* `arcgis_version`: the exact bundled manifest version, such as `12.1.0`. The workflow selects `./manifests/12.1.0.dat` for that version and fails before installing tools or authenticating if the file is absent. No manifest path setting is required.
+* `image_version`: the exact bundled manifest version, such as `12.1.0`. The workflow selects `./manifests/12.1.0.dat` for that version and fails before installing tools or authenticating if the file is absent. No manifest path setting is required.
 * `container_registry_org`: the source Docker Hub organization authorized by your credentials.
 * `acr_repository_prefix`: the ACR destination namespace.
 

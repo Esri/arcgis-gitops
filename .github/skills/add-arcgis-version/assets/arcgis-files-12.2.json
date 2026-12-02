@@ -1,0 +1,237 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "/opt/software/archives",
+      "files": {
+        "ArcGIS_Coordinate_Systems_Data_Linux_122_202896.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "2A1308037980F96C41A4ABF8CDF792F0A83185C8D52DE5367471F5305BC33D50"
+        },
+        "ArcGIS_Coordinate_Systems_Data_Windows_122_202532.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "7807C2A3E53BA222C59992B97CC257FAC99C95254CCE07D17230B066E05E7CB8"
+        },
+        "ArcGIS_Data_Interop_for_Server_122_202820.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "0EC76CF7489CD5D92CBB9432A96089E8C5814E053CA0AD7E93E557FFEBDFD346"
+        },
+        "ArcGIS_Data_Pipelines_Server_Linux_122_202883.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "7C7B219A842BB43C9CF75828D0B475D9EF9B0F31368D46392722E60E584C6C64"
+        },
+        "ArcGIS_Data_Pipelines_Server_Windows_122_202776.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "00BA27E662D96DF6C4E1D4AA11EC5F9286E0BA9E07F487D42392C8F6ACCF4E23"
+        },
+        "ArcGIS_DataStore_Linux_122_202809.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "33150FF0217382CF39A5BB9199A4184951868EC9543F999A2CA367204DBF30A3"
+        },
+        "ArcGIS_DataStore_Windows_122_202769.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "BB287CF6FED3BA73194FBF61F3EF8DE5A15335D7CAD75442936A4D2EBCC45E3B"
+        },
+        "ArcGIS_DataStore_Windows_122_202769.exe.001": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "FFEE84D004129566867BF946715D860BDC8EC1881845A80715EECF41B7498232"
+        },
+        "ArcGIS_Enterprise_122_ST_Geometry_Oracle_202830.zip": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "B2B31E9CD06FD79E8E6F3C6717D75E1A7ADB74F160557A3C6D8E8B6D5756D37D"
+        },
+        "ArcGIS_Enterprise_122_ST_Geometry_PostgreSQL_202831.zip": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "15125447F1FAA612EFA144AC1D408982D801BF06C918810267602CC0798CC936"
+        },
+        "ArcGIS_Enterprise_122_ST_Geometry_SQLite_202832.zip": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "5AF87038C344C095CE84A03BB89C1573BF9B8F06ABB5BACDF0947AE513A839DE"
+        },
+        "ArcGIS_Enterprise_Builder_Linux_122_202882.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "0A9BBF72E56DC21C2EEA6744419E3D73CF81DB7B290C5698828775923A83873D"
+        },
+        "ArcGIS_Enterprise_Builder_Windows_122_202773.iso": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "936C4B13FF50F9E8F89191E1415895D1600E20743B8CF8FBB3154570B4C4A75D"
+        },
+        "ArcGIS_Enterprise_Cloud_Builder_for_AWS_122_202774.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "868FD241F5E6F8FE5679ACD890A243C90F9FFB56C69B0741438253F5E8281E35"
+        },
+        "ArcGIS_Enterprise_SDK_Linux_122_202902.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "3F007F753D3DBE1D23ADF675D3A95DCC0199B993F9C2C85AC1E000723FF7BC5B"
+        },
+        "ArcGIS_Enterprise_SDK_Windows_122_202833.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "057F50542ABA1B309767D123328F8CD236AC1CD534EDA0CA6C7FAE0281AA6D92"
+        },
+        "ArcGIS_Enterprise_TopographicMappingProductData_122_202825.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "BF003B5330F73ABA19063207C7AF34CC3150DCDFCDFBD0D75F2F272DC5D2F9E8"
+        },
+        "ArcGIS_GeoEvent_Server_122_202777.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "BA3FD5A7CE3A8B6ED5D07CC3D554936C0B74E7798177ECDCA32B40EDE322E13D"
+        },
+        "ArcGIS_GeoEvent_Server_Linux_122_202884.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "253C82B11D266A0BFF74306490165F885B6D12E90BA344F0D36C535198385AAB"
+        },
+        "ArcGIS_Maritime_for_Server_122_202821.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "2D16A4C621C025BF8C7435FD22DA8DEFB8BEE524B4C2E3F8A385761AB29DA1A3"
+        },
+        "ArcGIS_Maritime_for_Server_Linux_122_202893.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "B451D1A64F88FAE7D057237035B665EA62501BF53DF6E5D665752D6BB2D9B9DE"
+        },
+        "ArcGIS_Mission_Server_Linux_122_202885.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "980EF0B41D017CFE0BEA2C93513D53DBD6809351CD475CF14FB47EA3DE5C6B6F"
+        },
+        "ArcGIS_Mission_Server_Windows_122_202778.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "C1DE7F5800381F54BB872847D2CCA1E570CD50647835091D8AD47D7B2DBEAB95"
+        },
+        "ArcGIS_Notebook_Docker_Advanced_122_202888.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "870863033D6BAD64C21B23826137F8A73836CBADDA3039814160E39E6A69E32A"
+        },
+        "ArcGIS_Notebook_Docker_Standard_122_202887.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "624D68034C0A0540220C37465D6389D1C29EAA3B14433DBCD8DD5E379875F1A5"
+        },
+        "ArcGIS_Notebook_Server_Linux_122_202886.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "E41F0FA7FD0BB9301185B9DD7BB322FD47F1FBED8FCBE3629B0E212F0A63154F"
+        },
+        "ArcGIS_Notebook_Server_Windows_122_202779.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "E2ED89D8790E567546F9E7B9997025251D77039916BCF09F4310B63100B52688"
+        },
+        "ArcGIS_Notebook_Windows_Container_Image_122_202780.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "D39C4EC16D9360D7E83972FFE4A1FA62576C02E639389589BAE9BF4D44398D47"
+        },
+        "ArcGIS_RASF_Windows_122_202826.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "46757E83C5392D62FA72F8E5816F348D34B206E45D6CF3871349648A1F2733CD"
+        },
+        "ArcGIS_Raster_Data_Linux_122_202897.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "7AE3F2C3AB4369C215901578D1595772C80F25D62DA9D3139B9A8329644BDB68"
+        },
+        "ArcGIS_Raster_Data_Windows_122_202533.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "A21702B99D6C704736FCB5E82F6D05058909DFCC3FF07E534DD6ECC418D64A9C"
+        },
+        "ArcGIS_Reality_Server_Runtime_Linux_122_202889.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "982252D594AAD3C5901E7638EE65F3B84B916477E88E59F4FF6B2192BB6D397E"
+        },
+        "ArcGIS_Reality_Server_Runtime_Windows_122_202791.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "98772B9D12CF2900B25CA17557B54FA816A8A86987C6AA1F5BED684C7E9DBD3D"
+        },
+        "ArcGIS_Server_Linux_122_202806.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "8A09FF25E16C8E95063330BFFA4D3EF43CFD2243A02F2A0E8C60C15CD0821FD7"
+        },
+        "ArcGIS_Server_Windows_122_202688.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "D24731250F940A8459BB6B9E295CBB43D3E0ADB2FCB4780FD6DCF44FD0690222"
+        },
+        "ArcGIS_Server_Windows_122_202688.exe.001": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "FB96A921D1FC30A1C874AF53380BBAE09950FE55A8122EC2F654ECBB39A4125C"
+        },
+        "ArcGIS_Solutions_122_202824.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "8D69C3A888CC0919FA5E926F57E2F9F015CBD166EE88658AD0A6A64BC7EF62B0"
+        },
+        "ArcGIS_TopographicMappingProductData_for_Server_Linux_122_202898.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "E0BC8AD4DDD6403A8132BD1FAD5418CA1EA7347F8059209E656AE6FD69A6A15F"
+        },
+        "ArcGIS_Urban_Linux_122_202901.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "E9441B2932C94566F279877070FF8203A95AFB399B909E388525894E995F08C0"
+        },
+        "ArcGIS_Urban_Windows_122_202829.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "F5222BD89BC145D3AACE1A4B7FC8A36F1A2A1673DFC49E8680595F3C48B1F7A6"
+        },
+        "ArcGIS_Velocity_Linux_122_202890.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "AAE3E9823BB22A7EC7FD5B5859AB35A4C396F0C656A3E8FE7C70C4D25F77ADC1"
+        },
+        "ArcGIS_Velocity_Windows_122_202792.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "C6E4F1BBC34EB7DEB7D229353539ED1862DC3D8E8612B77A3D52D9735D7096C0"
+        },
+        "ArcGIS_Video_Server_Linux_122_202891.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "F436BF5BF064993187C9E2C1CD8EE2D4BCE590409651F8BB33727C7A3F00DCA1"
+        },
+        "ArcGIS_Video_Server_Windows_122_202818.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "DF92CD1C98F379253ED724CE687881D2CB31AAC4D20B8DC6BC5F628B4D4D6B33"
+        },
+        "ArcGIS_Video_Server_Windows_122_202818.exe.001": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "1508648232140858CD4E6CA8AA38151ED43AF5DAE7EFD67CCC61BADA86F7B6AE"
+        },
+        "ArcGIS_Web_Adaptor_for_Microsoft_IIS_122_202771.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "363374170AF73366AA396B6189D650423485BA6CF6ADA666C3A5987A6C37441D"
+        },
+        "ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "BCDEA88416C653262E9C741FE58CAB9409A9818B4DB0BF8E67ED5BD095958FDC"
+        },
+        "ArcGIS_Web_Adaptor_Java_Windows_122_202772.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "3491AE888EC193AE86F725B1556F879B54EDAD6767585148DAF196B6008472D5"
+        },
+        "ArcGIS_Workflow_Manager_Server_122_202819.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "4DAAB87289819DBAB14FA697AC986899387BA4CE1AA6252B5F88A50D6DE38058"
+        },
+        "ArcGIS_Workflow_Manager_Server_122_202892.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "754EFF80B04F7BB727C5C60E04DA8A228035041C9C903AD8BD68B456616A275A"
+        },
+        "DJI_Camera_Support_for_ArcGIS_Server_122_202823.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "F98B31323C46B464F280E45589D1CB149C09E83BD22D068AF554EC70CDA822F3"
+        },
+        "DJI_Camera_Support_for_ArcGIS_Server_122_202895.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "6B589B90130E709A0D647BBF31B97CC705ABEA5AC44D08E3A900EE7734D9A03D"
+        },
+        "Portal_for_ArcGIS_Linux_122_202807.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "3CC7FC0456D9625C6EA0CE97CF86826996D93C9B2E1D1575CC2D542A5CFE19BA"
+        },
+        "Portal_for_ArcGIS_Web_Styles_Linux_122_202808.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "CB2F3606FB952E5E08A18C05F049F171CADAE7C902A7933E5677AE15B31F212F"
+        },
+        "Portal_for_ArcGIS_Web_Styles_Windows_122_202768.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "31CF3155756325FED5E47DF9CA7369778707AAAFED896B781ADDBDB02B5D5A69"
+        },
+        "Portal_for_ArcGIS_Windows_122_202766.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "D6D90F42F05FFCCD9E4CD1389A452ACD5ACEF4D2C472356D35CAC2486219B5A5"
+        },
+        "Portal_for_ArcGIS_Windows_122_202766.exe.001": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "960C35192C3D495C6FA1D9AADBC9CE1C19F0FE7430FAF6DFC8E3DB7FD623B74B"
+        }
+      }
+    }
+  }
+}

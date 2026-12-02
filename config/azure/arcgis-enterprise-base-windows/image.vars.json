@@ -1,14 +1,14 @@
 {
   "arcgis_data_store_patches": [
-    "ArcGIS-121-DS-*.msp"
+    "ArcGIS-122-DS-*.msp"
   ],
   "arcgis_portal_patches": [
-    "ArcGIS-121-PFA-*.msp"
+    "ArcGIS-122-PFA-*.msp"
   ],
   "arcgis_server_patches": [
-    "ArcGIS-121-S-*.msp"
+    "ArcGIS-122-S-*.msp"
   ],
-  "arcgis_version": "12.1",
+  "arcgis_version": "12.2",
   "deployment_id": "enterprise-base-windows",
   "enterprise_id": "arcgis",
   "os_disk_size": 256,

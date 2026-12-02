@@ -1,0 +1,33 @@
+{
+  "arcgis": {
+    "version": "12.2",
+    "repository": {
+      "local_archives": "/opt/software/archives",
+      "local_patches": "/opt/software/archives/patches",
+      "server": {
+        "url": "https://downloads.arcgis.com",
+        "token_service_url": "https://www.arcgis.com/sharing/rest/generateToken",
+        "s3bucket": "{{ bucket_name }}",
+        "region": "{{ region }}"
+      },
+      "patch_notification": {
+        "products": [
+          "ArcGIS Server"
+        ],
+        "versions": [
+          "12.2"
+        ],
+        "patches": [
+          "ArcGIS-122-S-*-linux.tar"
+        ],
+        "subfolder": "software/arcgis/12.2/patches"
+      },
+      "files": {
+        "ArcGIS_Server_Linux_122_202806.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "8A09FF25E16C8E95063330BFFA4D3EF43CFD2243A02F2A0E8C60C15CD0821FD7"
+        }
+      }
+    }
+  }
+}

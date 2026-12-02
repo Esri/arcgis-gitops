@@ -1,0 +1,80 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "D:\\Software\\Archives",
+      "local_patches": "D:\\Software\\Archives\\Patches",
+      "server": {
+        "url": "https://downloads.arcgis.com",
+        "token_service_url": "https://www.arcgis.com/sharing/rest/generateToken",
+        "s3bucket": "${s3bucket}",
+        "region": "${region}"
+      },
+      "patch_notification": {
+        "products": [
+          "Portal for ArcGIS",
+          "ArcGIS Server",
+          "ArcGIS Data Store",
+          "ArcGIS Web Adaptor (IIS)"
+        ],
+        "versions": [
+          "12.2"
+        ],
+        "patches": [
+          "ArcGIS-122-*.msp"
+        ],
+        "subfolder": "software/arcgis/12.2/patches"
+      },
+      "metadata": {
+        "dotnet_setup": "dotnet-hosting-10.0.8-win.exe",
+        "web_deploy_setup": "WebDeploy_amd64_en-US.msi"
+      },
+      "files": {
+        "ArcGIS_Server_Windows_122_202688.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "D24731250F940A8459BB6B9E295CBB43D3E0ADB2FCB4780FD6DCF44FD0690222"
+        },
+        "ArcGIS_Server_Windows_122_202688.exe.001": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "FB96A921D1FC30A1C874AF53380BBAE09950FE55A8122EC2F654ECBB39A4125C"
+        },
+        "Portal_for_ArcGIS_Windows_122_202766.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "D6D90F42F05FFCCD9E4CD1389A452ACD5ACEF4D2C472356D35CAC2486219B5A5"
+        },
+        "Portal_for_ArcGIS_Windows_122_202766.exe.001": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "960C35192C3D495C6FA1D9AADBC9CE1C19F0FE7430FAF6DFC8E3DB7FD623B74B"
+        },
+        "Portal_for_ArcGIS_Web_Styles_Windows_122_202768.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "31CF3155756325FED5E47DF9CA7369778707AAAFED896B781ADDBDB02B5D5A69"
+        },
+        "ArcGIS_DataStore_Windows_122_202769.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "BB287CF6FED3BA73194FBF61F3EF8DE5A15335D7CAD75442936A4D2EBCC45E3B"
+        },
+        "ArcGIS_DataStore_Windows_122_202769.exe.001": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "FFEE84D004129566867BF946715D860BDC8EC1881845A80715EECF41B7498232"
+        },
+        "ArcGIS_Web_Adaptor_for_Microsoft_IIS_122_202771.exe": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "363374170AF73366AA396B6189D650423485BA6CF6ADA666C3A5987A6C37441D"
+        },
+        "dotnet-hosting-10.0.8-win.exe": {
+          "url": "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/dotnet-hosting-10.0.8-win.exe",
+          "subfolder": "thirdparty",
+          "sha256": "9D1AFC801DA8C14830C07A783E68B6672363B3241EA53F3CBE2D453F65F6C887"
+        },
+        "WebDeploy_amd64_en-US.msi": {
+          "url": "https://download.microsoft.com/download/webdeploy_amd64_en-US.msi",
+          "subfolder": "thirdparty",
+          "sha256": "CD6228E4C947CCBDAEA0331A7F2A66B8C523664E55471478C2C0664F6BCEFE92"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::s3files2]"
+  ]
+}

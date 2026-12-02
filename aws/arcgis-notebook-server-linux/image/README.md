@@ -66,7 +66,7 @@ The template writes the following SSM parameters:
 | Name | Description | Type | Default | Required |
 | ------ | ------------- | ------ | --------- | :--------: |
 | arcgis_notebook_server_patches | File names of ArcGIS Notebook Server patches to install | `list(string)` | `[]` | no |
-| arcgis_version | ArcGIS Notebook Server version | `string` | `"12.1"` | no |
+| arcgis_version | ArcGIS Notebook Server version | `string` | `"12.2"` | no |
 | arcgis_web_adaptor_patches | File names of ArcGIS Web Adaptor patches to install | `list(string)` | `[]` | no |
 | aws_region | AWS region ID | `string` | `env("AWS_DEFAULT_REGION")` | no |
 | data_disk_size | Data EBS volume size in GiB (integer 32-16384) | `number` | `256` | no |

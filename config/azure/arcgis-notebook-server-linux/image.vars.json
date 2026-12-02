@@ -1,9 +1,9 @@
 {
   "arcgis_notebook_server_patches": [
-    "ArcGIS-121-NS-*.tar",
-    "ArcGIS-121-NS-*.tar.gz"
+    "ArcGIS-122-NS-*.tar",
+    "ArcGIS-122-NS-*.tar.gz"
   ],
-  "arcgis_version": "12.1",
+  "arcgis_version": "12.2",
   "arcgis_web_adaptor_patches": [],
   "data_disk_size": 256,
   "deployment_id": "notebook-server-linux",

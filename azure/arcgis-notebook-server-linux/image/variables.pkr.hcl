@@ -21,11 +21,11 @@ variable "arcgis_notebook_server_patches" {
 variable "arcgis_version" {
   description = "ArcGIS Notebook Server version"
   type        = string
-  default     = "12.1"
+  default     = "12.2"
 
   validation {
-    condition     = contains(["11.4", "11.5", "12.0", "12.1"], var.arcgis_version)
-    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, and 12.1."
+    condition     = contains(["11.4", "11.5", "12.0", "12.1", "12.2"], var.arcgis_version)
+    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, 12.1, and 12.2."
   }
 }
 
@@ -90,7 +90,7 @@ variable "gpu_ready" {
   description = "If true, the image is built with GPU support"
   type        = bool
   default     = false
-} 
+}
 
 variable "license_level" {
   description = "ArcGIS Notebook Server license level"
@@ -126,7 +126,7 @@ variable "os_disk_size" {
   default     = 256
 
   validation {
-    condition     = var.os_disk_size >= 128   && var.os_disk_size <= 16384
+    condition     = var.os_disk_size >= 128 && var.os_disk_size <= 16384
     error_message = "The os_disk_size value must be between 128 and 16384."
   }
 }
@@ -139,8 +139,8 @@ variable "run_as_user" {
 
 variable "skip_create_image" {
   description = "If true, Packer will not create the VM image. Useful for setting to true during a build test stage."
-  type = bool
-  default = false
+  type        = bool
+  default     = false
 }
 
 variable "vault_name" {

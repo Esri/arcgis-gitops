@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
- 
+
 variable "admin_email" {
   description = "ArcGIS Server administrator e-mail address"
   type        = string
@@ -48,11 +48,11 @@ variable "arcgis_server_patches" {
 variable "arcgis_version" {
   description = "ArcGIS Server version"
   type        = string
-  default     = "12.1"
+  default     = "12.2"
 
   validation {
-    condition     = contains(["11.4", "11.5", "12.0", "12.1"], var.arcgis_version)
-    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, and 12.1."
+    condition     = contains(["11.4", "11.5", "12.0", "12.1", "12.2"], var.arcgis_version)
+    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, 12.1, and 12.2."
   }
 }
 
@@ -72,7 +72,7 @@ variable "config_store_type" {
   }
 
   validation {
-    condition = var.config_store_type == "AMAZON" ? contains(["12.0", "12.1"], var.arcgis_version) : true
+    condition     = var.config_store_type == "AMAZON" ? contains(["12.0", "12.1", "12.2"], var.arcgis_version) : true
     error_message = "config_store_type \"AMAZON\" is supported with ArcGIS Server versions 12.0 and later."
   }
 }
@@ -133,7 +133,7 @@ variable "portal_username" {
   description = "Portal for ArcGIS user name"
   type        = string
   default     = null
-} 
+}
 
 variable "root_certificate_path" {
   description = "Local path of root certificate file in PEM format"
@@ -159,7 +159,7 @@ variable "server_authorization_file_path" {
   validation {
     condition     = fileexists(var.server_authorization_file_path)
     error_message = "The server_authorization_file_path value must be a valid file path."
-  }  
+  }
 }
 
 variable "server_authorization_options" {
@@ -184,7 +184,7 @@ variable "server_certificate_path" {
   validation {
     condition     = var.server_certificate_path == null || try(fileexists(var.server_certificate_path), false)
     error_message = "The server_certificate_path value must be a valid file path."
-  }  
+  }
 }
 
 variable "server_functions" {

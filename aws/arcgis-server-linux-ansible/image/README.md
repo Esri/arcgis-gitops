@@ -77,7 +77,7 @@ The template writes the following SSM parameters:
 | Name | Description | Type | Default | Required |
 | --- | --- | --- | --- | :---: |
 | arcgis_server_patches | File names of ArcGIS Server patches to install | `list(string)` | `[]` | no |
-| arcgis_version | ArcGIS Server version | `string` | `"12.1"` | no |
+| arcgis_version | ArcGIS Server version | `string` | `"12.2"` | no |
 | aws_region | AWS region ID | `string` | `env("AWS_DEFAULT_REGION")` | no |
 | data_disk_size | Image-backed `/opt` capacity in GiB; integer 32-16384 | `number` | `256` | no |
 | deployment_id | Deployment ID | `string` | `"server-linux-ansible"` | no |

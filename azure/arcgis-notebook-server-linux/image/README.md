@@ -65,7 +65,7 @@ The template writes the following Key Vault secrets:
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | arcgis_notebook_server_patches | File names of ArcGIS Notebook Server patches to install | `list(string)` | `[]` | no |
-| arcgis_version | ArcGIS Notebook Server version | `string` | `"12.1"` | no |
+| arcgis_version | ArcGIS Notebook Server version | `string` | `"12.2"` | no |
 | arcgis_web_adaptor_patches | File names of ArcGIS Web Adaptor patches to install | `list(string)` | `[]` | no |
 | azure_cli_version | Version of Azure CLI to install on the image | `string` | `"2.76.0"` | no |
 | azure_region | Azure region display name | `string` | `env("AZURE_DEFAULT_REGION")` | no |

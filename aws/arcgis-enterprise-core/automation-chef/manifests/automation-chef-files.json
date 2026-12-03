@@ -22,10 +22,10 @@
           "subfolder": "cinc",
           "sha256": "2a5f202b14b4481fa66c3371d536c44964dac3b44d5d03b3a1052db651b54e57"
         },
-        "arcgis-5.4.0-cookbooks.tar.gz": {
-          "path": "cookbooks/arcgis-5.4.0-cookbooks.tar.gz",
+        "arcgis-5.5.0-cookbooks.tar.gz": {
+          "path": "cookbooks/arcgis-5.5.0-cookbooks.tar.gz",
           "subfolder": "cookbooks",
-          "sha256": "143F92565166B0D085782C9215E46AAFF70E158250790558CC5D3845AAE52697"
+          "sha256": "0C6BE2877C32907062059F68D3FB9FB2C0EA90398911E6E2D845415E4F7E2BD7"
         }
       }
     }

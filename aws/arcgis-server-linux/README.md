@@ -10,6 +10,7 @@ Supported ArcGIS Server versions:
 * 11.5
 * 12.0
 * 12.1
+* 12.2
 
 Supported Linux distributions:
 

@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
- 
+
 variable "arcgis_server_patches" {
   description = "File names of ArcGIS Server patches to install."
   type        = list(string)
@@ -21,11 +21,11 @@ variable "arcgis_server_patches" {
 variable "arcgis_version" {
   description = "ArcGIS Server version"
   type        = string
-  default     = "12.1"
+  default     = "12.2"
 
   validation {
-    condition     = contains(["11.4", "11.5", "12.0", "12.1"], var.arcgis_version)
-    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, and 12.1."
+    condition     = contains(["11.4", "11.5", "12.0", "12.1", "12.2"], var.arcgis_version)
+    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, 12.1, and 12.2."
   }
 }
 
@@ -116,6 +116,6 @@ variable "server_web_context" {
 
 variable "skip_create_ami" {
   description = "If true, Packer will not create the AMI. Useful for setting to true during a build test stage."
-  type = bool
-  default = false
+  type        = bool
+  default     = false
 }

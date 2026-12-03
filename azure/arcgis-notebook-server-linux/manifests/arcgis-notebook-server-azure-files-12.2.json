@@ -1,0 +1,70 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "/opt/software/archives",
+      "local_patches": "/opt/software/archives/patches",
+      "azure_cli": {
+        "install_dir": "/usr"
+      },
+      "server": {
+        "account_name": "${account_name}",
+        "container_name": "${container_name}",
+        "auth_mode": "login",
+        "client_id": "${client_id}"
+      },
+      "patch_notification": {
+        "products": [
+          "ArcGIS Notebook Server",
+          "ArcGIS Web Adaptor (Java)"
+        ],
+        "versions": [
+          "12.2"
+        ],
+        "patches": [
+          "ArcGIS-122-NS-*.tar",
+          "ArcGIS-122-NS-*.tar.gz",
+          "ArcGIS-122-WAJ-*.tar",
+          "ArcGIS-122-WAJ-*.tar.gz"
+        ],
+        "subfolder": "software/arcgis/12.2/patches"
+      },
+      "metadata": {
+        "java_tarball": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz",
+        "java_version": "21.0.12.1+1",
+        "tomcat_tarball": "apache-tomcat-10.1.59.tar.gz",
+        "tomcat_version": "10.1.59"
+      },
+      "files": {
+        "ArcGIS_Notebook_Docker_Advanced_122_202888.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "870863033D6BAD64C21B23826137F8A73836CBADDA3039814160E39E6A69E32A"
+        },
+        "ArcGIS_Notebook_Docker_Standard_122_202887.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "624D68034C0A0540220C37465D6389D1C29EAA3B14433DBCD8DD5E379875F1A5"
+        },
+        "ArcGIS_Notebook_Server_Linux_122_202886.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "E41F0FA7FD0BB9301185B9DD7BB322FD47F1FBED8FCBE3629B0E212F0A63154F"
+        },
+        "ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "BCDEA88416C653262E9C741FE58CAB9409A9818B4DB0BF8E67ED5BD095958FDC"
+        },
+        "apache-tomcat-10.1.59.tar.gz": {
+          "url": "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.59/bin/apache-tomcat-10.1.59.tar.gz",
+          "subfolder": "thirdparty",
+          "sha256": "15E435E8ECAFD30E500DEC7CD30FC289AED4CD8743DB14D55024896BE77D9241"
+        },
+        "OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz": {
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz",
+          "subfolder": "thirdparty",
+          "sha256": "CE79869E1307ED8EE1E2BAA86A412B1EB5B75D10A01006D788A6F968BCFAEE94"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::azure_files]"
+  ]
+}

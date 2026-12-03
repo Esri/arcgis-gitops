@@ -43,11 +43,11 @@ variable "arcgis_notebook_server_patches" {
 variable "arcgis_version" {
   description = "ArcGIS Notebook Server version"
   type        = string
-  default     = "12.1"
+  default     = "12.2"
 
   validation {
-    condition     = contains(["11.4", "11.5", "12.0", "12.1"], var.arcgis_version)
-    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, and 12.1."
+    condition     = contains(["11.4", "11.5", "12.0", "12.1", "12.2"], var.arcgis_version)
+    error_message = "Valid values for arcgis_version variable are 11.4, 11.5, 12.0, 12.1, and 12.2."
   }
 }
 
@@ -164,7 +164,7 @@ variable "root_certificate_path" {
   validation {
     condition     = var.root_certificate_path == null || try(fileexists(var.root_certificate_path), false)
     error_message = "The root_certificate_path value must be a valid file path."
-  }  
+  }
 }
 
 variable "run_as_user" {
@@ -188,5 +188,5 @@ variable "server_certificate_path" {
   validation {
     condition     = var.server_certificate_path == null || try(fileexists(var.server_certificate_path), false)
     error_message = "The server_certificate_path value must be a valid file path."
-  }  
+  }
 }

@@ -20,7 +20,7 @@
 - name: Install ArcGIS Server
   hosts: all
   vars:
-    arcgis_version: '12.1'
+    arcgis_version: '12.2'
     local_repository: '/opt/software/archives'
     arcgis_server_setup_archive:
       "11.2" : ArcGIS_Server_Linux_112_188327.tar.gz
@@ -29,6 +29,7 @@
       "11.5" : ArcGIS_Server_Linux_115_195440.tar.gz
       "12.0" : ArcGIS_Server_Linux_120_197810.tar.gz
       "12.1" : ArcGIS_Server_Linux_121_200205.tar.gz
+      "12.2" : ArcGIS_Server_Linux_122_202806.tar.gz
     setups_directory: '/opt/software/setups'
     install_dir: '/opt'
     run_as_user: 'arcgis'

@@ -1,0 +1,70 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "/opt/software/archives",
+      "local_patches": "/opt/software/archives/patches",
+      "server": {
+        "url": "https://downloads.arcgis.com",
+        "token_service_url": "https://www.arcgis.com/sharing/rest/generateToken",
+        "s3bucket": "${s3bucket}",
+        "region": "${region}"
+      },
+      "patch_notification": {
+        "products": [
+          "Portal for ArcGIS",
+          "ArcGIS Server",
+          "ArcGIS Data Store",
+          "ArcGIS Web Adaptor (Java)"
+        ],
+        "versions": [
+          "12.2"
+        ],
+        "patches": [
+          "ArcGIS-122-*-linux.tar"
+        ],
+        "subfolder": "software/arcgis/12.2/patches"
+      },
+      "metadata": {
+        "java_tarball": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz",
+        "java_version": "21.0.12.1+1",
+        "tomcat_tarball": "apache-tomcat-10.1.59.tar.gz",
+        "tomcat_version": "10.1.59"
+      },
+      "files": {
+        "ArcGIS_Server_Linux_122_202806.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "8A09FF25E16C8E95063330BFFA4D3EF43CFD2243A02F2A0E8C60C15CD0821FD7"
+        },
+        "Portal_for_ArcGIS_Linux_122_202807.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "3CC7FC0456D9625C6EA0CE97CF86826996D93C9B2E1D1575CC2D542A5CFE19BA"
+        },
+        "Portal_for_ArcGIS_Web_Styles_Linux_122_202808.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "CB2F3606FB952E5E08A18C05F049F171CADAE7C902A7933E5677AE15B31F212F"
+        },
+        "ArcGIS_DataStore_Linux_122_202809.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "33150FF0217382CF39A5BB9199A4184951868EC9543F999A2CA367204DBF30A3"
+        },
+        "ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz": {
+          "subfolder": "software/arcgis/12.2",
+          "sha256": "BCDEA88416C653262E9C741FE58CAB9409A9818B4DB0BF8E67ED5BD095958FDC"
+        },
+        "apache-tomcat-10.1.59.tar.gz": {
+          "url": "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.59/bin/apache-tomcat-10.1.59.tar.gz",
+          "subfolder": "thirdparty",
+          "sha256": "15E435E8ECAFD30E500DEC7CD30FC289AED4CD8743DB14D55024896BE77D9241"
+        },
+        "OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz": {
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz",
+          "subfolder": "thirdparty",
+          "sha256": "CE79869E1307ED8EE1E2BAA86A412B1EB5B75D10A01006D788A6F968BCFAEE94"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::s3files2]"
+  ]
+}

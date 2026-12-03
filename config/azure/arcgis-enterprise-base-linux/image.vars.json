@@ -1,14 +1,14 @@
 {
   "arcgis_data_store_patches": [
-    "ArcGIS-121-DS-*-linux.tar"
+    "ArcGIS-122-DS-*-linux.tar"
   ],
   "arcgis_portal_patches": [
-    "ArcGIS-121-PFA-*-linux.tar"
+    "ArcGIS-122-PFA-*-linux.tar"
   ],
   "arcgis_server_patches": [
-    "ArcGIS-121-S-*-linux.tar"
+    "ArcGIS-122-S-*-linux.tar"
   ],
-  "arcgis_version": "12.1",
+  "arcgis_version": "12.2",
   "deployment_id": "enterprise-base-linux",
   "enterprise_id": "arcgis",
   "os_disk_size": 256,

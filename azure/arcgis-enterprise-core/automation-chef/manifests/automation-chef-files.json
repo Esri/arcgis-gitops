@@ -2,20 +2,20 @@
   "arcgis": {
     "repository": {
       "files": {
-        "cinc-18.10.17-1-x64.msi": {
-          "url": "https://downloads.cinc.sh/files/stable/cinc/18.10.17/windows/2022/cinc-18.10.17-1-x64.msi",
+        "cinc-18.11.11-2-x64.msi": {
+          "url": "https://downloads.cinc.sh/files/stable/cinc/18.11.11/windows/2022/cinc-18.11.11-2-x64.msi",
           "subfolder": "cinc",
-          "sha256": "86800b217fd0594eb1ae21dafad682e15172b037b9997560a7b6050b0ccf2048"
+          "sha256": "5ce9bf74d95323f1f096a961ecbe33a970dcda4452bb15bbae96bef16a851391"
         },
-        "cinc_18.10.17-1.ubuntu24.amd64.deb": {
-          "url": "https://downloads.cinc.sh/files/stable/cinc/18.10.17/ubuntu/24.04/cinc_18.10.17-1_amd64.deb",
+        "cinc_18.11.11-2.ubuntu24.amd64.deb": {
+          "url": "https://downloads.cinc.sh/files/stable/cinc/18.11.11/ubuntu/24.04/cinc_18.11.11-2_amd64.deb",
           "subfolder": "cinc",
-          "sha256": "3cb9987e5d0ab103a9727ad6eab5cac35d51b40681b436898537a51518c1cdb8"
+          "sha256": "30eec64a5f87b71d9065182847b6d0b9d268c619938825744324f28c8a81e35c"
         },
-        "cinc-18.10.17-1.el9.x86_64.rpm": {
-          "url": "https://downloads.cinc.sh/files/stable/cinc/18.10.17/el/9/cinc-18.10.17-1.el9.x86_64.rpm",
+        "cinc-18.11.11-2.el9.x86_64.rpm": {
+          "url": "https://downloads.cinc.sh/files/stable/cinc/18.11.11/el/9/cinc-18.11.11-2.el9.x86_64.rpm",
           "subfolder": "cinc",
-          "sha256": "2a5f202b14b4481fa66c3371d536c44964dac3b44d5d03b3a1052db651b54e57"
+          "sha256": "0079359358302be03ec509f3fbd66bf3090e60f906aef9965a50cba2d00ba654"
         },
         "arcgis-5.5.0-cookbooks.tar.gz": {
           "path": "cookbooks/arcgis-5.5.0-cookbooks.tar.gz",

@@ -71,7 +71,7 @@ The template writes the following Key Vault secrets:
 | azure_region | Azure region display name | `string` | `env("AZURE_DEFAULT_REGION")` | no |
 | data_disk_size | Persistent /opt data disk capacity baked into the image in GiB | `number` | `256` | no |
 | deployment_id | Deployment ID | `string` | `"notebook-server-linux"` | no |
-| docker_version | Version of Docker CE to install on the image | `string` | `"29.3.1"` | no |
+| docker_version | Version of Docker CE to install on the image | `string` | `"29.6.0"` | no |
 | enterprise_id | ArcGIS Enterprise ID | `string` | `"arcgis"` | no |
 | gpu_ready | If true, the image is built with GPU support | `bool` | `false` | no |
 | license_level | ArcGIS Notebook Server license level | `string` | `"standard"` | no |

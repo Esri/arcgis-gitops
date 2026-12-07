@@ -72,7 +72,7 @@ variable "deployment_id" {
 variable "docker_version" {
   description = "Version of Docker CE to install on the image"
   type        = string
-  default     = "29.3.1"
+  default     = "29.6.0"
 }
 
 variable "enterprise_id" {

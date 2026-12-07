@@ -45,3 +45,11 @@ Add the installation file names for the new ArcGIS Enterprise version to the ver
 - ansible_collections/arcgis/server/playbooks/install.yaml
 - ansible_collections/arcgis/webadaptor/playbooks/install.yml
 - ansible_collections/arcgis/webadaptor/playbooks/configure.yml
+
+## Step 4: Update Docker Version in ArcGIS Notebook Server Templates
+
+To update the Docker version used in arcgis-notebook-server-linux AWS and Azure templates:
+
+1. Retrieve the default Docker version from the default value of `arcgis.notebook_server.docker_version` attribute set in "cookbooks/arcgis-notebooks/attributes/default.rb" file inside the Chef Cookbooks for ArcGIS .tar.gz file.
+2. Update the Docker version in .sh scripts in "aws/arcgis-notebook-server-linux/image/scripts" directory.
+3. Update the default value of the "docker_version" input variable in variables.pkr.hcl and README.md files in "azure/arcgis-notebook-server-linux/image" directory.

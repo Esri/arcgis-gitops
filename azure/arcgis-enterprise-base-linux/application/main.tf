@@ -207,9 +207,10 @@ locals {
       isManagedData = true
       purposes      = ["feature-tile", "scene"]
       connectionString = jsonencode({
-        accountName             = local.storage_account_name
-        credentialType          = "userAssignedIdentity"
-        managedIdentityClientId = data.azurerm_key_vault_secret.vm_identity_client_id.value
+        accountName              = local.storage_account_name
+        credentialType           = "userAssignedIdentity"
+        managedIdentityClientId  = data.azurerm_key_vault_secret.vm_identity_client_id.value
+        defaultEndpointsProtocol = "https"
       })
       objectStore       = "object-store"
       encryptAttributes = ["info.connectionString"]

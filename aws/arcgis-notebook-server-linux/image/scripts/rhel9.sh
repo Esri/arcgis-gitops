@@ -27,8 +27,8 @@
 set -euo pipefail
 
 JSON_ATTRIBUTES_PARAMETER='<json_attributes_parameter>'
-DOCKER_CE_PACKAGE_VERSION='3:28.5.2-1.el9'
-DOCKER_CE_CLI_PACKAGE_VERSION='1:28.5.2-1.el9'
+DOCKER_CE_PACKAGE_VERSION='3:29.6.0-1.el9'
+DOCKER_CE_CLI_PACKAGE_VERSION='1:29.6.0-1.el9'
 
 # Get the script input parameters in JSON format from SSM Parameter Store
 attributes=$(aws ssm get-parameter --name $JSON_ATTRIBUTES_PARAMETER --query 'Parameter.Value' --with-decryption --output text)

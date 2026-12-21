@@ -41,5 +41,5 @@ Helm must be installed on the machine where terraform is executed.
 | alb_subnet_id | Subnet ID for the ALB | `string` | n/a | yes |
 | azure_region | Azure region display name | `string` | n/a | yes |
 | cluster_name | Name of the AKS cluster | `string` | n/a | yes |
-| controller_version | Version of the ALB Controller | `string` | `"1.9.11"` | no |
+| controller_version | Version of the ALB Controller | `string` | `"1.13.2"` | no |
 | resource_group_name | AKS cluster resource group name | `string` | n/a | yes |

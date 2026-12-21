@@ -88,7 +88,7 @@ variable "images" {
       description     = "Canonical, Ubuntu, 24.04 LTS, amd64 noble image"
     }
     rhel9 = {
-      ami_name_filter = "RHEL-9.5.0_HVM-*-x86_64-*-Hourly2-GP3"
+      ami_name_filter = "RHEL-9.8.0_HVM-*-x86_64-*-Hourly2-GP3"
       owner           = "309956199498" # Red Hat
       description     = "Red Hat Enterprise Linux version 9 (HVM), EBS General Purpose (SSD) Volume Type"
     }

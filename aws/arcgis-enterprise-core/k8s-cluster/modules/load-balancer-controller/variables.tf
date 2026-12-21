@@ -1,4 +1,4 @@
-# Copyright 2024-2025 Esri
+# Copyright 2024-2026 Esri
 #
 # Licensed under the Apache License Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
 variable "controller_version" {
   description = "Version of the controller"
   type        = string
-  default     = "2.16.0"
+  default     = "3.8.0"
 }
 
 variable "cluster_name" {

@@ -14,6 +14,7 @@
 
 data "azurerm_private_dns_zone" "blob_private_dns_zone" {
   name = "privatelink.blob.core.windows.net"
+  resource_group_name = "${var.enterprise_id}-infrastructure-core"
 }
 
 resource "random_id" "storage_account_suffix" {
@@ -27,7 +28,7 @@ resource "random_id" "storage_account_suffix" {
 }
 
 resource "azurerm_resource_group" "storage" {
-  name     = "${var.deployment_id}-storage"
+  name     = "${var.enterprise_id}-${var.deployment_id}-storage"
   location = var.azure_region
 }
 
@@ -35,7 +36,7 @@ resource "azurerm_resource_group" "storage" {
 # Public network access is enabled for the storage account because it is required
 # to create the blob container.
 resource "azurerm_storage_account" "deployment_storage" {
-  name                            = "arcgis${random_id.storage_account_suffix.hex}"
+  name                            = "${var.enterprise_id}${random_id.storage_account_suffix.hex}"
   resource_group_name             = azurerm_resource_group.storage.name
   location                        = var.azure_region
   account_tier                    = "Standard"
@@ -115,8 +116,10 @@ resource "local_sensitive_file" "cloud_config_json_file" {
       type  = "objectStore"
       usage = "DEFAULT"
       connection = {
-        containerName = azurerm_storage_container.object_store.name
+        containerName      = azurerm_storage_container.object_store.name
         accountEndpointUrl = trimsuffix(azurerm_storage_account.deployment_storage.primary_blob_endpoint, "/")
+        regionEndpointUrl  = trimsuffix(azurerm_storage_account.deployment_storage.primary_blob_endpoint, "/")
+        rootDir            = ""
       }
       category = "storage"
     }]

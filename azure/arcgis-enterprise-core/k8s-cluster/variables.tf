@@ -80,7 +80,7 @@ variable "enterprise_id" {
 variable "kubernetes_version" {
   description = "AKS Kubernetes version"
   type        = string
-  default     = "1.35.3"
+  default     = "1.36.6"
 }
 
 variable "subnet_id" {

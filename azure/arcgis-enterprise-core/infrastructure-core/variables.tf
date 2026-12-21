@@ -108,7 +108,7 @@ variable "images" {
     rhel9 = {
       publisher = "RedHat"
       offer     = "RHEL"
-      sku       = "95_gen2"
+      sku       = "9_8-gen2"
       version   = null
     }
   }

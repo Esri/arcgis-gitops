@@ -1,12 +1,18 @@
 # Terraform module load-balancer-controller
 
-The module installs AWS Load Balancer Controller add-on to EKS cluster.
+The module installs the AWS Load Balancer Controller add-on in an EKS cluster. The `controller_version` input pins both the Helm chart and the controller image tag.
 
 See: https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-controller.html
 
 ## Requirements
 
-On the machine where terraform is executed must be installed AWS CLI, kubectl, helm, and Docker.
+The Terraform runner needs Bash, AWS CLI, kubectl, Helm, and Docker. Its Kubernetes identity must be authorized to get, list, watch, create, and patch cluster-scoped `CustomResourceDefinition` objects, in addition to the permissions required to manage the release.
+
+## CRD updates and rollback
+
+Before installing or upgrading the release, the module applies the CRDs bundled with the pinned chart and waits for them to become established. For 3.8.0, this includes the AWS controller and AWS Gateway CRDs. If rendering, applying, or waiting for the CRDs fails, the Helm upgrade does not run. Resolve conflicts before retrying; the module does not force field ownership.
+
+If Helm fails after the CRDs are applied, the updated schemas remain in place. Rolling back the Helm release does not roll back CRDs. Check compatibility with the controller version you intend to restore and do not delete the CRDs as part of a rollback. IAM changes for optional controller features are separate.
 
 ## Providers
 
@@ -36,7 +42,7 @@ On the machine where terraform is executed must be installed AWS CLI, kubectl, h
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | cluster_name | Name of the EKS cluster | `string` | n/a | yes |
-| controller_version | Version of the controller | `string` | `"2.16.0"` | no |
+| controller_version | Version of the controller | `string` | `"3.8.0"` | no |
 | copy_image | If set to true, the controller's image is copied to the private ECR repository | `bool` | `false` | no |
 | enable_waf | Enable WAF and Shield addons for ALB | `bool` | `true` | no |
 | oidc_arn | OIDC provider ARN for the EKS cluster | `string` | n/a | yes |

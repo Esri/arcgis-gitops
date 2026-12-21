@@ -1,9 +1,6 @@
-# Copyright 2024-2025 Esri
-
+# Copyright 2024-2026 Esri
 #
-
 # Licensed under the Apache License Version 2.0 (the "License");
-
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
@@ -140,15 +137,27 @@ resource "null_resource" "helm_install" {
   }
 
   provisioner "local-exec" {
-    command = "helm repo add eks https://aws.github.io/eks-charts"
-  }
+    interpreter = ["bash", "-c"]
+    environment = {
+      CONTROLLER_VERSION = var.controller_version
+    }
+    command = <<-EOT
+      set -e
+      workdir=$(mktemp -d)
+      trap 'rm -f -- "$workdir/crds.yaml" "$workdir/aws-load-balancer-controller-$CONTROLLER_VERSION.tgz"; rmdir -- "$workdir"' EXIT
 
-  provisioner "local-exec" {
-    command = "helm repo update eks"
-  }
+      helm pull aws-load-balancer-controller --repo https://aws.github.io/eks-charts --version "$CONTROLLER_VERSION" --destination "$workdir"
+      chart="$workdir/aws-load-balancer-controller-$CONTROLLER_VERSION.tgz"
+      helm show crds "$chart" > "$workdir/crds.yaml"
+      if [ ! -s "$workdir/crds.yaml" ]; then
+        echo "No CRDs found in AWS Load Balancer Controller chart $CONTROLLER_VERSION" >&2
+        exit 1
+      fi
 
-  provisioner "local-exec" {
-    command = "helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system ${local.helm_values_str}"
+      kubectl apply --server-side -f "$workdir/crds.yaml"
+      kubectl wait --for=condition=Established --timeout=120s -f "$workdir/crds.yaml"
+      helm upgrade --install aws-load-balancer-controller "$chart" -n kube-system --skip-crds ${local.helm_values_str}
+    EOT
   }
 
   depends_on = [

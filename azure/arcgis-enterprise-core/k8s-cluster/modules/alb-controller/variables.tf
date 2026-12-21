@@ -30,10 +30,10 @@ variable "cluster_name" {
 variable "controller_version" {
   description = "Version of the ALB Controller"
   type        = string
-  default     = "1.9.11"
+  default     = "1.13.2"
 }
 
 variable "resource_group_name" {
-  description = "AKS cluster resource group name"  
-  type = string
+  description = "AKS cluster resource group name"
+  type        = string
 }

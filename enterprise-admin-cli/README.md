@@ -25,7 +25,7 @@ docker run arcgis-enterprise-cli:latest gis <command> [arguments]
 
 The ArcGIS Enterprise endpoint URL and user credentials can be provided either in the command line arguments or environment variables (using `-e` option of `docker run`).
 
-Commands and scripts that accept `--password-file` read the password from the specified path inside the container. Mount the file into the container when it is stored on the host. A password supplied directly takes precedence over a password file.
+Commands and scripts that accept `--password-file` read the password from the specified path inside the container. Mount the file into the container when it is stored on the host. A password supplied directly overrides the password read from the file, but the selected password file must still exist and be readable because it is read first.
 
 The following environment variables are supported:
 

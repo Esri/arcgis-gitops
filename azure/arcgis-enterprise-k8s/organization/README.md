@@ -83,7 +83,7 @@ On the machine where Terraform is executed:
 | admin_password | ArcGIS Enterprise on Kubernetes organization administrator account password | `string` | n/a | yes |
 | admin_username | ArcGIS Enterprise on Kubernetes organization administrator account username | `string` | `"siteadmin"` | no |
 | arcgis_enterprise_context | Context path to be used in the URL for ArcGIS Enterprise on Kubernetes | `string` | `"arcgis"` | no |
-| arcgis_version | ArcGIS Enterprise version | `string` | `"12.0"` | no |
+| arcgis_version | ArcGIS Enterprise version | `string` | `"12.2"` | no |
 | authorization_file_path | ArcGIS Enterprise on Kubernetes authorization file path | `string` | n/a | yes |
 | azure_region | Azure region display name | `string` | n/a | yes |
 | backup_job_timeout | Backup job timeout in seconds | `number` | `7200` | no |

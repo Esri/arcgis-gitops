@@ -109,7 +109,7 @@ options:
 
 ## s3_copy_files
 
-Copies files from local file system, public URLs, and, My Esri, and ArcGIS patch repositories to S3 bucket.
+Copies files from the local file system, public URLs, My Esri, and ArcGIS patch repositories to an S3 bucket.
 
 usage:
 
@@ -132,7 +132,7 @@ My Esri credentials can also be specified with environment variables:
 * ARCGIS_ONLINE_USERNAME - My Esri user name
 * ARCGIS_ONLINE_PASSWORD - My Esri user password
 
-Refer to the [repository index JSON file format](./index_json_file_format.md) for the JSON file specification.
+Refer to the [repository index JSON file format](./manifest_json_file_format.md) for the JSON file specification.
 
 ## snapshot_deployment
 

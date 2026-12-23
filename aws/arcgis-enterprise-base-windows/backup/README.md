@@ -26,12 +26,25 @@ The module reads the following SSM parameters:
 | /arcgis/${var.enterprise_id}/s3/backup | S3 bucket for the backup |
 | /arcgis/${var.enterprise_id}/s3/logs | S3 bucket for SSM command output |
 
+## Providers
+
+| Name | Version |
+|------|---------|
+| aws | ~> 6.10 |
+
 ## Modules
 
 | Name | Source | Version |
 |------|--------|---------|
 | arcgis_enterprise_webgisdr_export | ../../modules/run_chef | n/a |
 | enterprise_core_info | ../../modules/enterprise_core_info | n/a |
+
+## Resources
+
+| Name | Type |
+|------|------|
+| aws_ssm_parameter.fileserver_private_dns | data source |
+| aws_ssm_parameter.namespace | data source |
 
 ## Inputs
 
@@ -47,3 +60,7 @@ The module reads the following SSM parameters:
 | portal_admin_url | Portal for ArcGIS administrative URL | `string` | `"https://localhost:7443/arcgis"` | no |
 | run_as_password | Password for the account used to run Portal for ArcGIS | `string` | n/a | yes |
 | run_as_user | User name for the account used to run Portal for ArcGIS | `string` | `"arcgis"` | no |
+
+## Outputs
+
+No outputs.

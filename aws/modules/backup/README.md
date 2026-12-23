@@ -36,6 +36,7 @@ The module reads the following SSM parameters:
 | [aws_s3_bucket.config_store_bucket](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/s3_bucket) | data source |
 | [aws_ssm_parameter.backup_plan_id](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ssm_parameter) | data source |
 | [aws_ssm_parameter.backup_role_arn](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ssm_parameter) | data source |
+| aws_ssm_parameter.namespace | data source |
 
 ## Inputs
 
@@ -46,3 +47,7 @@ The module reads the following SSM parameters:
 | backup_s3_bucket | Back up the config store S3 bucket | `bool` | `false` | no |
 | deployment_id | Deployment ID | `string` | `"enterprise-base-linux"` | no |
 | enterprise_id | ArcGIS Enterprise ID | `string` | `"arcgis"` | no |
+
+## Outputs
+
+No outputs.

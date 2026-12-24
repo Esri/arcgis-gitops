@@ -135,17 +135,14 @@ The templates support application-level and system-level ArcGIS Server disaster 
 
 ### Application-level Backups
 
-The application-level backups back up and restore the ArcGIS Server configuration using [backup](https://enterprise.arcgis.com/en/server/latest/develop/linux/backup-utility.htm) and [restore](https://enterprise.arcgis.com/en/server/latest/develop/linux/restore-utility.htm) utilities. The backups are stored in the enterprise's backup S3 bucket.
+The application-level workflows export and import the ArcGIS Server site configuration using the ArcGIS Server Administrator API. The backups are stored in the enterprise's backup S3 bucket.
 
 #### Creating Application-level Backups
 
-GitHub Actions workflow **server-linux-aws-backup** creates ArcGIS Server backups using [backup utility](https://enterprise.arcgis.com/en/server/latest/develop/linux/backup-utility.htm).
-
-The workflow uses [backup](backup/README.md) Terraform template with [backup.tfvars.json](../../config/aws/arcgis-server-linux/backup.tfvars.json) config file.
+GitHub Actions workflow **server-linux-aws-backup** runs the [backup script](backup/README.md) on the primary instance through AWS Systems Manager, using [backup.vars.json](../../config/aws/arcgis-server-linux/backup.vars.json).
 
 Required IAM policies:
 
-* TerraformBackend
 * ArcGISEnterpriseApplication
 
 Instructions:
@@ -156,13 +153,10 @@ Instructions:
 
 ### Restore from Backups
 
-GitHub Actions workflow **server-linux-aws-restore** restores ArcGIS Server from backup using [restore utility](https://enterprise.arcgis.com/en/server/latest/develop/linux/restore-utility.htm).
-
-The workflow uses [restore](restore/README.md) Terraform template with [restore.tfvars.json](../../config/aws/arcgis-server-linux/restore.tfvars.json) config file.
+GitHub Actions workflow **server-linux-aws-restore** runs the [restore script](restore/README.md) on the primary instance through AWS Systems Manager, using [restore.vars.json](../../config/aws/arcgis-server-linux/restore.vars.json).
 
 Required IAM policies:
 
-* TerraformBackend
 * ArcGISEnterpriseApplication
 
 Instructions:

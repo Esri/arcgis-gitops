@@ -113,6 +113,7 @@ The module reads the following Key Vault secrets:
 | [azurerm_resources.standby](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resources) | data source |
 | [azurerm_virtual_machine.primary](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/virtual_machine) | data source |
 | [azurerm_virtual_machine.standby](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/virtual_machine) | data source |
+| azurerm_key_vault_secret.fileserver_private_dns | data source |
 
 ## Inputs
 

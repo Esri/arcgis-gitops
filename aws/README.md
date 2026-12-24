@@ -102,7 +102,6 @@ Configure secrets and variables for GitHub Actions in the repository settings.
 | AWS_ACCESS_KEY_ID      | AWS access key ID                 |
 | AWS_SECRET_ACCESS_KEY  | AWS secret access key             |
 | ENTERPRISE_ADMIN_EMAIL | ArcGIS Enterprise administrator e-mail address |
-| Name                   | Description                       |
 | ARCGIS_ONLINE_USERNAME | ArcGIS Online user name           |
 | ARCGIS_ONLINE_PASSWORD | ArcGIS Online user password       |
 

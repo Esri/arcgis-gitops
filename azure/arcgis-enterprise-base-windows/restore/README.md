@@ -69,6 +69,7 @@ The module reads the following Key Vault secrets:
 |------|------|
 | [azurerm_key_vault_secret.vm_identity_client_id](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/key_vault_secret) | data source |
 | [azurerm_key_vault_secret.storage_account_name](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/key_vault_secret) | data source |
+| azurerm_key_vault_secret.fileserver_private_dns | data source |
 
 ## Inputs
 
@@ -85,3 +86,7 @@ The module reads the following Key Vault secrets:
 | portal_admin_url | Portal for ArcGIS administrative URL | `string` | `"https://localhost:7443/arcgis"` | no |
 | run_as_password | Password for the account used to run Portal for ArcGIS | `string` | n/a | yes |
 | run_as_user | User name for the account used to run Portal for ArcGIS | `string` | `"arcgis"` | no |
+
+## Outputs
+
+No outputs.

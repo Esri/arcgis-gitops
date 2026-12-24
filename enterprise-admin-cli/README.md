@@ -25,11 +25,14 @@ docker run arcgis-enterprise-cli:latest gis <command> [arguments]
 
 The ArcGIS Enterprise endpoint URL and user credentials can be provided either in the command line arguments or environment variables (using `-e` option of `docker run`).
 
+Commands and scripts that accept `--password-file` read the password from the specified path inside the container. Mount the file into the container when it is stored on the host. A password supplied directly overrides the password read from the file, but the selected password file must still exist and be readable because it is read first.
+
 The following environment variables are supported:
 
 * `ARCGIS_ENTERPRISE_URL` - ArcGIS Enterprise URL (`https://organization.domain.com/<context>`)
 * `ARCGIS_ENTERPRISE_USER` - ArcGIS Enterprise user name
 * `ARCGIS_ENTERPRISE_PASSWORD` - ArcGIS Enterprise user password
+* `ARCGIS_ENTERPRISE_PASSWORD_FILE` - Password file path inside the container for commands and scripts that accept `--password-file`
 
 ## create-backup command
 
@@ -38,7 +41,7 @@ Creates backup of the organization.
 Usage:
 
 ```text
-gis create-backup [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis create-backup [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
                   [--store STORE] --backup BACKUP --passcode PASSCODE 
                   [--description DESCRIPTION] [--retention RETENTION]
                   [--wait]
@@ -68,7 +71,8 @@ Generates an access token in exchange for user credentials.
 Usage:
 
 ```text
-gis generate-token [-h] [--url URL] [-u USER] [-p PASSWORD] [--expiration EXPIRATION]
+gis generate-token [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
+                   [--expiration EXPIRATION]
 ```
 
 Arguments:
@@ -90,7 +94,7 @@ Returns backup stores registered with the deployment.
 Usage:
 
 ```text
-gis get-backup-stores [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis get-backup-stores [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
 ```
 
 Arguments:
@@ -110,7 +114,7 @@ Returns the currently configured disaster recovery settings.
 Usage:
 
 ```text
-gis get-dr-settings [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis get-dr-settings [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
 ```
 
 Arguments:
@@ -130,7 +134,7 @@ Registers or updates backup store in Microsoft Azure blobs
 Usage:
 
 ```text
-gis register-az-backup-store [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis register-az-backup-store [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
                              --store STORE --storage-account STORAGE_ACCOUNT
                              [--account-endpoint-url ACCOUNT_ENDPOINT_URL]
                              --client-id CLIENT_ID [--root ROOT] [--is-default]
@@ -161,7 +165,7 @@ Registers or updates backup store in a persistent volume.
 Usage:
   
 ```text
-gis register-pv-backup-store [-h] [--url URL] [-u USER] [-p PASSWORD] 
+gis register-pv-backup-store [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
                              --store STORE --storage-class STORAGE_CLASS --size SIZE
                              [--is-dynamic] [--is-default] [--label KEY=VALUE [KEY=VALUE ...]]
 ```
@@ -191,7 +195,7 @@ Registers or updates S3 backup store.
 Usage:
 
 ```text
-gis register-s3-backup-store [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis register-s3-backup-store [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
                              --store STORE --bucket BUCKET --region REGION
                              [--root ROOT] [--is-default]
 ```
@@ -218,7 +222,7 @@ Restores the organization to the state it was in when the specified backup was c
 Usage:
 
 ```text
-gis restore-organization [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis restore-organization [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
                          [--store STORE] [--backup BACKUP] --passcode PASSCODE 
                          [--wait] [--timeout TIMEOUT]
 ```
@@ -245,7 +249,7 @@ Updates the disaster recovery settings.
 Usage:
 
 ```text
-gis update-dr-settings [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis update-dr-settings [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
                        --storage-class STORAGE_CLASS --size SIZE
                        [--timeout TIMEOUT]
 ```
@@ -271,7 +275,7 @@ Tests ArcGIS Notebook Server admin endpoint accessibility.
 Usage:
 
 ```text
-gis test-nb-admin [-h] [--nb-url NB_URL] [--url URL] [-u USER] [-p PASSWORD]
+gis test-nb-admin [-h] [--nb-url NB_URL] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
 ```
 
 Arguments:
@@ -292,7 +296,7 @@ Tests ArcGIS Enterprise deployment by publishing feature service from CSV file.
 Usage:
 
 ```text
-gis test-publish-csv [-h] [--url URL] [-u USER] [-p PASSWORD]
+gis test-publish-csv [-h] [--url URL] [-u USER] [-p PASSWORD] [--password-file PASSWORD_FILE]
 ```
 
 Arguments:

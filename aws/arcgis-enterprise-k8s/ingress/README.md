@@ -33,6 +33,7 @@ The module creates a monitoring subsystem for the ingress that includes:
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * AWS credentials must be configured.
 * EKS cluster configuration information must be provided in ~/.kube/config file.
 
@@ -58,8 +59,8 @@ The module writes the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
-| kubernetes | ~> 2.26 |
+| aws | ~> 6.75.0 |
+| kubernetes | ~> 3.6.0 |
 
 ## Modules
 

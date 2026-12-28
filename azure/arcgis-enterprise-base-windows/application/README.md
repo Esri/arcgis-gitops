@@ -39,6 +39,8 @@ On deployment VMs, Data Store data is stored in `D:\data\arcgisdatastore`, Porta
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The Azure resources for the deployment must be provisioned by Infrastructure Terraform module for base ArcGIS Enterprise on Windows.
 
 On the machine where Terraform is executed:
@@ -75,7 +77,7 @@ The module reads the following Key Vault secrets:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.46 |
+| azurerm | ~> 5.16.0 |
 
 ## Modules
 

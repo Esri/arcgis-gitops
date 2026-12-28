@@ -18,6 +18,7 @@ The deployment's CloudWatch dashboard displays the CloudWatch metrics and contai
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * AWS credentials must be configured.
 * ArcGIS Online credentials must be set by ARCGIS_ONLINE_PASSWORD and ARCGIS_ONLINE_USERNAME environment variables.
 * EKS cluster configuration information must be provided in ~/.kube/config file.
@@ -36,9 +37,9 @@ The module reads the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
-| helm | ~> 2.12 |
-| kubernetes | ~> 2.26 |
+| aws | ~> 6.75.0 |
+| helm | ~> 3.3.0 |
+| kubernetes | ~> 3.6.0 |
 | local | n/a |
 
 ## Modules

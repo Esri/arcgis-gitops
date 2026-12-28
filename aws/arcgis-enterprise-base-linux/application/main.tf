@@ -20,11 +20,11 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.10"
+      version = "~> 6.75.0"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "aws" {
@@ -202,7 +202,7 @@ locals {
     {
       name      = "AWS"
       namespace = local.namespace
-      region    = data.aws_region.current.id
+      region    = data.aws_region.current.region
       credential = {
         type = "IAM-ROLE"
       }
@@ -212,7 +212,7 @@ locals {
         category = "storage"
         connection = {
           bucketName        = nonsensitive(data.aws_ssm_parameter.object_store.value)
-          regionEndpointUrl = "https://s3.${data.aws_region.current.id}.amazonaws.com"
+          regionEndpointUrl = "https://s3.${data.aws_region.current.region}.amazonaws.com"
           rootDir           = "arcgis"
         }
         }, {
@@ -220,14 +220,14 @@ locals {
         name     = "Amazon Dynamo DB"
         category = "storage"
         connection = {
-          regionEndpointUrl = "https://dynamodb.${data.aws_region.current.id}.amazonaws.com"
+          regionEndpointUrl = "https://dynamodb.${data.aws_region.current.region}.amazonaws.com"
         }
         }, {
         type     = "queueService"
         name     = "Amazon Queue Service"
         category = "queue"
         connection = {
-          regionEndpointUrl = "https://sqs.${data.aws_region.current.id}.amazonaws.com"
+          regionEndpointUrl = "https://sqs.${data.aws_region.current.region}.amazonaws.com"
         }
       }]
       cloudServiceTags = [{

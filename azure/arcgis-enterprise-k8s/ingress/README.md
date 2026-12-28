@@ -54,6 +54,7 @@ The ingress monitoring subsystem consists of:
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Azure service principal credentials must be configured by ARM_CLIENT_ID, ARM_TENANT_ID,
   and ARM_CLIENT_SECRET environment variables.
 * AKS cluster configuration information must be provided in ~/.kube/config file.
@@ -62,8 +63,8 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.58 |
-| kubernetes | ~> 2.26 |
+| azurerm | ~> 5.16.0 |
+| kubernetes | ~> 3.6.0 |
 
 ## Modules
 

@@ -77,7 +77,7 @@ resource "aws_ssm_parameter" "s3_logs" {
 resource "aws_ssm_parameter" "s3_region" {
   name        = "/arcgis/${var.enterprise_id}/s3/region"
   type        = "String"
-  value       = data.aws_region.current.id
+  value       = data.aws_region.current.region
   description = "S3 buckets region code"
 }
 

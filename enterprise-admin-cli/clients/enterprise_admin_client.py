@@ -19,7 +19,7 @@ import urllib.request
 import json
 import ssl
 
-CLI_VERSION = '0.5.0'
+CLI_VERSION = '0.6.0'
 
 # The EnterpriseAdminClient class provides a Python client for the ArcGIS Enterprise Administrator API.
 # See https://developers.arcgis.com/rest/enterprise-administration/enterprise/overview-of-the-arcgis-enterprise-admin-api.htm

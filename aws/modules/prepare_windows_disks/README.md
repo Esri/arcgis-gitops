@@ -12,7 +12,7 @@ does not depend on EC2 user data, startup tasks, or guest AWS credentials.
 
 ## Requirements
 
-- Terraform >= 1.10.0, Python with Boto3, and `aws/scripts` on `PYTHONPATH`.
+- Terraform >= 1.17.3, Python with Boto3, and `aws/scripts` on `PYTHONPATH`.
 - Existing AWS credentials for EC2 instance and volume discovery, SSM
   readiness, `ssm:SendCommand` and `ssm:ListCommandInvocations`, and access to
   the log-bucket parameter and S3 log prefix. Removing a legacy association
@@ -28,7 +28,7 @@ does not depend on EC2 user data, startup tasks, or guest AWS credentials.
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 | terraform | built in |
 
 ## Modules

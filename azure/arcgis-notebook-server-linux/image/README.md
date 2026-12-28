@@ -23,12 +23,12 @@ and "${var.deployment_id}-vm-image-node" Key Vault secrets.
 
 ## Requirements
 
+* Packer 1.16.3 or later. Run `packer init .` to install the Azure plugin (`~> 2.6.5`).
 VM image definition "${var.deployment_id}-${var.arcgis_version}-${var.os}" 
 must be created in the enterprise Image Gallery before running the template.
 
 On the machine where Packer is executed:
 
-* Packer must be installed, and the Azure plugin must be initialized by running `packer init .` from this image directory
 * SSH connectivity to the temporary build VM must be available for Packer's SSH communicator and shell provisioners
 * Python 3.9 or later must be installed
 * Azure Python SDK packages azure-identity, azure-keyvault-secrets, azure-mgmt-compute, and azure-storage-blob must be installed

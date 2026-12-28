@@ -37,7 +37,7 @@ The owning deployment remains responsible for backup and lifecycle management.
 
 ## Requirements
 
-Terraform >= 1.10.0, AWS credentials, Python with Boto3, and `aws/scripts` on
+Terraform >= 1.17.3, AWS credentials, Python with Boto3, and `aws/scripts` on
 `PYTHONPATH`. Owned instances must be SSM-managed and use a rebuilt file-server
 AMI with the image-time Users grant. The existing SSM role must permit enterprise
 log-bucket output. Referenced instances are not resized or otherwise prepared.
@@ -48,7 +48,7 @@ backups before rollout. Blocked layouts require separately approved remediation.
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Modules
 

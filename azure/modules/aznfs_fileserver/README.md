@@ -10,6 +10,7 @@ If `fileserver_deployment_id` variable is not null, the module reads the NFS fil
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Azure credentials must be configured using "az login" CLI command
 
 ## Key Vault Secrets
@@ -30,8 +31,8 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azapi | ~> 2.6 |
-| azurerm | ~> 4.46 |
+| azapi | ~> 2.14.0 |
+| azurerm | ~> 5.16.0 |
 
 ## Resources
 

@@ -13,10 +13,11 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.46"
+      version = "~> 5.16.0"
     }
   }
 }
@@ -185,11 +186,15 @@ resource "terraform_data" "initialize_data_disk" {
   }
 }
 
+data "azurerm_private_dns_zone" "internal" {
+  name                = "${var.enterprise_id}.internal"
+  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+}
+
 resource "azurerm_private_dns_a_record" "fileserver" {
   count               = local.create_fileserver ? 1 : 0
   name                = "fileserver.${var.deployment_id}"
-  zone_name           = "${var.enterprise_id}.internal"
-  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+  private_dns_zone_id = data.azurerm_private_dns_zone.internal.id
   ttl                 = 300
   records             = [azurerm_windows_virtual_machine.fileserver[0].private_ip_address]
   depends_on          = [terraform_data.initialize_data_disk]

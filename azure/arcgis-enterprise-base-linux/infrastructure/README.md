@@ -26,7 +26,7 @@ This Terraform module provisions Azure resources required for a base ArcGIS Ente
 
 On the machine where Terraform is executed:
 
-* Terraform 1.11.0 or later is required for AzAPI write-only `sensitive_body` password handling; the base-template workflows pin 1.11.4
+* Terraform 1.17.3 or later; the base-template workflows pin 1.17.3
 * OpenSSL must be installed and available in the system PATH
 * Python 3.9 or later must be installed
 * Azure Python SDK packages azure-identity, azure-keyvault-secrets, azure-mgmt-compute, and azure-storage-blob must be installed
@@ -69,12 +69,12 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azapi | ~> 2.6 |
-| azurerm | ~> 4.46 |
+| azapi | ~> 2.14.0 |
+| azurerm | ~> 5.16.0 |
 | local | n/a |
 | null | n/a |
 | random | n/a |
-| tls | ~> 4.2 |
+| tls | ~> 4.4.2 |
 
 ## Modules
 

@@ -8,6 +8,7 @@ The module uses s3_copy_files.py script to copy files defined in a JSON index fi
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Python 3.8 or later with [AWS SDK for Python (Boto3)](https://aws.amazon.com/sdk-for-python/) package must be installed
 * Path to aws/scripts directory must be added to PYTHONPATH
 * AWS credentials must be configured
@@ -18,7 +19,7 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 | null | n/a |
 
 ## Resources

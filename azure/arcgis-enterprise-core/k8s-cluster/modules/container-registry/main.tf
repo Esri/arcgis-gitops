@@ -12,6 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+terraform {
+  required_version = ">= 1.17.3"
+
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 5.16.0"
+    }
+  }
+}
+
 module "enterprise_core_info" {
   source  = "../../../../modules/enterprise_core_info"
   enterprise_id = var.enterprise_id
@@ -117,10 +128,9 @@ resource "azurerm_private_dns_zone" "acr_private_dns_zone" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "acr_private_dns_zone_virtual_network_link" {
-  name                  = "acr-private-dns-zone-vnet-link"
-  private_dns_zone_name = azurerm_private_dns_zone.acr_private_dns_zone.name
-  resource_group_name   = var.resource_group_name
-  virtual_network_id    = var.vnet_id
+  name                = "acr-private-dns-zone-vnet-link"
+  private_dns_zone_id = azurerm_private_dns_zone.acr_private_dns_zone.id
+  virtual_network_id  = var.vnet_id
 }
 
 resource "azurerm_private_endpoint" "acr_private_endpoint" {

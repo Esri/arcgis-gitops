@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "arcgis-enterprise/azure/k8s-cluster.tfstate"
   }
@@ -20,12 +21,13 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.58"
+      version = "~> 5.16.0"
     }
   }
 }
 
 provider "azurerm" {
+  resource_provider_registrations = "legacy"
   features {
     resource_group {
       prevent_deletion_if_contains_resources = false
@@ -67,6 +69,10 @@ resource "azurerm_kubernetes_cluster" "enterprise_cluster" {
   cost_analysis_enabled     = true
   oidc_issuer_enabled       = true
   workload_identity_enabled = true
+
+  node_provisioning_profile {
+    mode = "Manual"
+  }
 
   default_node_pool {
     name                        = var.default_node_pool.name

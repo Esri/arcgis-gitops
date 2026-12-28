@@ -27,7 +27,7 @@ resource "azurerm_storage_account" "enterprise_storage" {
   location                      = azurerm_resource_group.enterprise_rg.location
   account_tier                  = "Standard"
   account_replication_type      = "GRS"
-  public_network_access_enabled = true
+  public_network_access         = "Enabled"
   # Shared access key is required for ArcGIS Data Store backup
   # shared_access_key_enabled     = false
   allow_nested_items_to_be_public   = false

@@ -24,6 +24,7 @@ on:
         default: false
 
 env:
+  ANSIBLE_COLLECTIONS_PATH: ${{ github.workspace }}
   AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
   AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
   AWS_DEFAULT_REGION: ${{ vars.AWS_DEFAULT_REGION }}
@@ -46,14 +47,15 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v5
-    - name: Install Boto3
-      run: pip install boto3
-    - name: Install Ansible Collections
-      id: install-collections
-      run: ansible-galaxy collection install ${{ github.workspace }}/ansible_collections/arcgis -p /usr/share/ansible/collections
-    - uses: hashicorp/setup-terraform@v4
+    - name: Set up Python
+      uses: actions/setup-python@v6
       with:
-        terraform_version: "1.11.4"
+        python-version: "3.13"
+    - name: Install Boto3 and Ansible
+      run: python -m pip install boto3 "ansible==15.1.0"
+    - uses: hashicorp/setup-terraform@v4.0.1
+      with:
+        terraform_version: "1.17.3"
     - name: Print mode
       run: |
         echo Test mode: ${{ inputs.test_mode }}

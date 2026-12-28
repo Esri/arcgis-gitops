@@ -16,6 +16,8 @@ Once the AKS cluster is available, the module creates storage classes for Azure 
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The subnets and virtual network Ids are retrieved from Azure Key Vault secrets. The key vault, subnets, and other
 network infrastructure resources must be created by the [infrastructure-core](../infrastructure-core) module.
 
@@ -32,7 +34,7 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.58 |
+| azurerm | ~> 5.16.0 |
 | null | n/a |
 
 ## Modules

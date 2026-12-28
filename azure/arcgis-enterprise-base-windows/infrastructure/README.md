@@ -30,7 +30,7 @@ This Terraform module provisions Azure resources required for a base ArcGIS Ente
 
 On the machine where Terraform is executed:
 
-* Terraform 1.11.0 or later must be installed, as required by the shared `base_vm` module
+* Terraform 1.17.3 or later must be installed, as required by the shared `base_vm` module
 * OpenSSL must be installed and available in the system PATH
 * Azure CLI must be installed and available in the system PATH
 * Azure credentials must be configured using "az login" CLI command
@@ -74,12 +74,12 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azapi | ~> 2.6 |
-| azurerm | ~> 4.46 |
+| azapi | ~> 2.14.0 |
+| azurerm | ~> 5.16.0 |
 | local | n/a |
 | null | n/a |
 | random | n/a |
-| tls | ~> 4.2 |
+| tls | ~> 4.4.2 |
 
 ## Modules
 

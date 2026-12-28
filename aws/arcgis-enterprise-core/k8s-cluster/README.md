@@ -16,6 +16,7 @@ to sync the contents of source Docker Hub and Public Amazon ECR registries with 
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * AWS credentials and default region must be configured.
 * AWS CLI, kubectl, and helm must be installed.
 
@@ -32,8 +33,8 @@ the subnet IDs are retrieved from the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
-| tls | ~> 3.0 |
+| aws | ~> 6.75.0 |
+| tls | ~> 4.4.2 |
 
 ## Modules
 

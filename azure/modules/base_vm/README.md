@@ -8,7 +8,7 @@ images.
 
 ## Requirements
 
-* Terraform 1.11.0 or later
+* Terraform 1.17.3 or later
 * Azure credentials authorized to read the gallery image version and create the VM
 * Existing resource group, VM scale set, NIC, and user-assigned managed identity
 * Gallery image version containing data LUN 0
@@ -18,7 +18,7 @@ images.
 
 | Name | Version |
 |------|---------|
-| azapi | ~> 2.6 |
+| azapi | ~> 2.14.0 |
 
 ## Modules
 

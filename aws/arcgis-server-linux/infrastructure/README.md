@@ -45,6 +45,7 @@ All the created AWS resources are tagged with ArcGISEnterpriseID and ArcGISDeplo
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Python 3.8 or later with [AWS SDK for Python (Boto3)](https://aws.amazon.com/sdk-for-python/) package must be installed.
 * Path to aws/scripts directory must be added to PYTHONPATH.
 * AWS credentials must be configured.
@@ -123,7 +124,7 @@ The module writes the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 | random | n/a |
 
 ## Modules

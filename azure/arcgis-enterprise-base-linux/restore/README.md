@@ -9,6 +9,8 @@ account of the enterprise specified by "backup_enterprise_id" input variable.
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The base ArcGIS Enterprise must be configured on the deployment by application terraform module for base ArcGIS Enterprise on Linux.
 
 On the machine where Terraform is executed:
@@ -29,7 +31,7 @@ so that WebGISDR import can retrieve backups from the `webgisdr-backups` and `co
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.46 |
+| azurerm | ~> 5.16.0 |
 
 ## Modules
 

@@ -47,9 +47,9 @@ jobs:
           [[ "$AWS_REGION" == "null" || "$AWS_REGION" == "" ]] && AWS_REGION=$TF_VAR_aws_region
           ENTERPRISE_ID=$(jq -r '.enterprise_id' $CONFIG_FILE)
           aws eks update-kubeconfig --region $AWS_REGION --name $ENTERPRISE_ID
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@v4.0.1
         with:
-          terraform_version: "1.11.4"
+          terraform_version: "1.17.3"
       - name: Run Terraform
         id: terraform
         run: |

@@ -9,6 +9,7 @@ uploading the PFX to Azure Blob Storage.
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * OpenSSL must be installed and available in the system PATH
 * Azure credentials must be configured
 
@@ -25,7 +26,7 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azurerm | n/a |
+| azurerm | ~> 5.16.0 |
 | local | n/a |
 | terraform | n/a |
 | tls | n/a |

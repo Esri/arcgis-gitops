@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "arcgis-enterprise/azure/infrastructure-core.tfstate"
   }
@@ -20,13 +21,14 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.58"
+      version = "~> 5.16.0"
     }
   }
 }
 
 provider "azurerm" {
-  storage_use_azuread = true
+  resource_provider_registrations = "legacy"
+  storage_use_azuread             = true
   features {
   }
 }
@@ -131,10 +133,9 @@ resource "azurerm_private_dns_zone" "internal" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "internal" {
-  name                  = "${azurerm_private_dns_zone.internal.name}-vnet-link"
-  resource_group_name   = azurerm_resource_group.enterprise_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.internal.name
-  virtual_network_id    = azurerm_virtual_network.enterprise_vnet.id
+  name                = "${azurerm_private_dns_zone.internal.name}-vnet-link"
+  private_dns_zone_id = azurerm_private_dns_zone.internal.id
+  virtual_network_id  = azurerm_virtual_network.enterprise_vnet.id
 }
 
 # Private DNS zones for private endpoints
@@ -145,11 +146,10 @@ resource "azurerm_private_dns_zone" "private_dns_zones" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "private_dns_zones" {
-  count                 = length(var.private_dns_zones)
-  name                  = "${var.private_dns_zones[count.index]}-vnet-link"
-  private_dns_zone_name = azurerm_private_dns_zone.private_dns_zones[count.index].name
-  resource_group_name   = azurerm_resource_group.enterprise_rg.name
-  virtual_network_id    = azurerm_virtual_network.enterprise_vnet.id
+  count               = length(var.private_dns_zones)
+  name                = "${var.private_dns_zones[count.index]}-vnet-link"
+  private_dns_zone_id = azurerm_private_dns_zone.private_dns_zones[count.index].id
+  virtual_network_id  = azurerm_virtual_network.enterprise_vnet.id
 }
 
 # resource "azurerm_private_dns_zone" "dns" {
@@ -261,9 +261,9 @@ resource "azurerm_subnet" "private_subnets" {
   address_prefixes = [
     var.private_subnets_cidr_blocks[count.index]
   ]
-  service_endpoints = [
-    "Microsoft.Storage"
-  ]
+  service_endpoint {
+    service = "Microsoft.Storage"
+  }
 }
 
 resource "azurerm_network_security_group" "private_nsg" {
@@ -295,7 +295,12 @@ resource "azurerm_subnet" "internal_subnets" {
   address_prefixes = [
     var.internal_subnets_cidr_blocks[count.index]
   ]
-  service_endpoints = var.service_endpoints
+  dynamic "service_endpoint" {
+    for_each = toset(var.service_endpoints)
+    content {
+      service = service_endpoint.value
+    }
+  }
 }
 
 resource "azurerm_network_security_group" "internal_nsg" {

@@ -20,23 +20,23 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.10"
+      version = "~> 6.75.0"
     }
     helm = {
       source  = "hashicorp/helm"
-      version = "~> 2.12"
+      version = "~> 3.3.0"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.26"
+      version = "~> 3.6.0"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "helm" {
-  kubernetes {
+  kubernetes = {
     config_path = "~/.kube/config"
   }
 }
@@ -220,20 +220,20 @@ resource "helm_release" "arcgis_enterprise" {
   namespace = var.deployment_id
   timeout   = 21600 # 6 hours
 
-  set_sensitive {
-    name  = "configure.admin.password"
-    value = var.admin_password
-  }
-
-  set_sensitive {
-    name  = "configure.securityQuestionAnswer"
-    value = var.security_question_answer
-  }
-
-  set_sensitive {
-    name  = "upgrade.token"
-    value = var.upgrade_token
-  }
+  set_sensitive = [
+    {
+      name  = "configure.admin.password"
+      value = var.admin_password
+    },
+    {
+      name  = "configure.securityQuestionAnswer"
+      value = var.security_question_answer
+    },
+    {
+      name  = "upgrade.token"
+      value = var.upgrade_token
+    },
+  ]
 
   values = [
     module.helm_charts.configure_yaml_content,

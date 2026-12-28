@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "terraform/arcgis/notebook-server-linux/application.tfstate"
   }
@@ -20,13 +21,14 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.46"
+      version = "~> 5.16.0"
     }
   }
 }
 
 provider "azurerm" {
-  storage_use_azuread = true
+  resource_provider_registrations = "legacy"
+  storage_use_azuread             = true
   features {
     resource_group {
       prevent_deletion_if_contains_resources = false
@@ -294,23 +296,21 @@ module "arcgis_notebook_server_fileserver" {
 
 # Upload ArcGIS Server authorization file to the private repository blob container
 resource "azurerm_storage_blob" "server_authorization_file" {
-  name                   = "${local.authorization_files_prefix}/${basename(var.notebook_server_authorization_file_path)}"
-  storage_account_name   = module.enterprise_core_info.storage_account_name
-  storage_container_name = "repository"
-  source                 = pathexpand(var.notebook_server_authorization_file_path)
-  type                   = "Block"
-  content_md5            = filemd5(pathexpand(var.notebook_server_authorization_file_path))
+  name                 = "${local.authorization_files_prefix}/${basename(var.notebook_server_authorization_file_path)}"
+  storage_container_id = "${module.enterprise_core_info.storage_account_id}/blobServices/default/containers/repository"
+  source               = pathexpand(var.notebook_server_authorization_file_path)
+  type                 = "Block"
+  content_md5          = filemd5(pathexpand(var.notebook_server_authorization_file_path))
 }
 
 # If specified, upload root certificate file to the private repository blob container
 resource "azurerm_storage_blob" "root_cert_file" {
-  count                  = var.root_cert_file_path != null ? 1 : 0
-  name                   = "${local.certificates_prefix}/${basename(var.root_cert_file_path)}"
-  storage_account_name   = module.enterprise_core_info.storage_account_name
-  storage_container_name = "repository"
-  source                 = pathexpand(var.root_cert_file_path)
-  type                   = "Block"
-  content_md5            = filemd5(pathexpand(var.root_cert_file_path))
+  count                = var.root_cert_file_path != null ? 1 : 0
+  name                 = "${local.certificates_prefix}/${basename(var.root_cert_file_path)}"
+  storage_container_id = "${module.enterprise_core_info.storage_account_id}/blobServices/default/containers/repository"
+  source               = pathexpand(var.root_cert_file_path)
+  type                 = "Block"
+  content_md5          = filemd5(pathexpand(var.root_cert_file_path))
 }
 
 # Download ArcGIS Notebook Server authorization file to primary and node EC2 instances

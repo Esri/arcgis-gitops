@@ -20,18 +20,19 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.58"
+      version = "~> 5.16.0"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.26"
+      version = "~> 3.6.0"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "azurerm" {
+  resource_provider_registrations = "legacy"
   features {}
 }
 
@@ -336,18 +337,16 @@ resource "azurerm_private_dns_zone" "ingress_fqdn" {
 
 # Private DNS Zone Virtual Network Link
 resource "azurerm_private_dns_zone_virtual_network_link" "dns_vnet_link" {
-  name                  = azurerm_private_dns_zone.ingress_fqdn.name
-  resource_group_name   = azurerm_resource_group.deployment_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.ingress_fqdn.name
-  virtual_network_id    = module.enterprise_core_info.vnet_id
+  name                = azurerm_private_dns_zone.ingress_fqdn.name
+  private_dns_zone_id = azurerm_private_dns_zone.ingress_fqdn.id
+  virtual_network_id  = module.enterprise_core_info.vnet_id
 }
 
 # Create a record in the private DNS zone that points the ingress FQDN 
 # to the Application Gateway's frontend DNS name.
 resource "azurerm_private_dns_cname_record" "private_cname" {
   name                = local.cname_record
-  zone_name           = azurerm_private_dns_zone.ingress_fqdn.name
-  resource_group_name = azurerm_resource_group.deployment_rg.name
+  private_dns_zone_id = azurerm_private_dns_zone.ingress_fqdn.id
   ttl                 = 3600
   record              = azurerm_application_load_balancer_frontend.public_frontend.fully_qualified_domain_name
 }

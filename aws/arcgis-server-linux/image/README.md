@@ -26,7 +26,7 @@ On a successful AMI build, the same AMI ID is saved in "/arcgis/${var.enterprise
 
 On the machine where Packer is executed:
 
-* Packer must be installed. Run `packer init .` in this directory to install the required Amazon plugin (`>= 1.1.1`).
+* Packer 1.16.3 or later. Run `packer init .` to install the Amazon plugin (`~> 1.8.4`).
 * Python 3.8 or later with an [AWS SDK for Python (Boto3)](https://aws.amazon.com/sdk-for-python/) release compatible with the selected interpreter must be installed.
 * Path to `aws/scripts` directory must be added to `PYTHONPATH`.
 * AWS CLI must be installed and configured.

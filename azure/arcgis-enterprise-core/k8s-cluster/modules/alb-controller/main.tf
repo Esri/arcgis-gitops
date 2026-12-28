@@ -81,14 +81,13 @@ resource "azurerm_role_assignment" "network_contributor" {
 
 # Set up federation with AKS OIDC issuer
 resource "azurerm_federated_identity_credential" "azure_alb_identity" {
-  name                = "azure-alb-identity"
-  parent_id           = azurerm_user_assigned_identity.azure_alb_identity.id
-  audience            = [
+  name                      = "azure-alb-identity"
+  user_assigned_identity_id = azurerm_user_assigned_identity.azure_alb_identity.id
+  audience = [
     "api://AzureADTokenExchange"
   ]
-  resource_group_name = var.resource_group_name
-  issuer              = data.azurerm_kubernetes_cluster.enterprise_cluster.oidc_issuer_url
-  subject             = "system:serviceaccount:azure-alb-system:alb-controller-sa"
+  issuer  = data.azurerm_kubernetes_cluster.enterprise_cluster.oidc_issuer_url
+  subject = "system:serviceaccount:azure-alb-system:alb-controller-sa"
 
   depends_on = [
     azurerm_role_assignment.aks_cluster_reader,

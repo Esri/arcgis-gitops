@@ -37,6 +37,8 @@ Attributes of the resources are stored as secrets in the Azure Key Vault created
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
  On the machine where Terraform is executed:
 
 * Azure subscription ID must be specified in the ARM_SUBSCRIPTION_ID environment variable.
@@ -46,7 +48,7 @@ Attributes of the resources are stored as secrets in the Azure Key Vault created
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.58 |
+| azurerm | ~> 5.16.0 |
 | random | n/a |
 | time | n/a |
 

@@ -14,6 +14,7 @@ The blob URLs are stored in the enterprise's Key Vault secrets:
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Python 3.9 or later must be installed
 * azure-identity, azure-keyvault-secrets, azure-mgmt-compute, and azure-storage-blob Azure Python SDK packages must be installed
 * Path to azure/scripts directory must be added to PYTHONPATH
@@ -26,7 +27,7 @@ Before using the module, the repository blob container must be created by infras
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.58 |
+| azurerm | ~> 5.16.0 |
 
 ## Modules
 

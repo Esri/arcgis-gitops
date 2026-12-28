@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "terraform/arcgis/notebook-server-linux/infrastructure.tfstate"
   }
@@ -20,21 +21,22 @@ terraform {
   required_providers {
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 2.6"
+      version = "~> 2.14.0"
     }
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.46"
+      version = "~> 5.16.0"
     }
     tls = {
       source  = "hashicorp/tls"
-      version = "~> 4.2"
+      version = "~> 4.4.2"
     }
   }
 }
 
 provider "azurerm" {
-  storage_use_azuread = true
+  resource_provider_registrations = "legacy"
+  storage_use_azuread             = true
   features {
     resource_group {
       prevent_deletion_if_contains_resources = false
@@ -389,10 +391,14 @@ module "aznfs_mount" {
 # So the VMS can be addressed by their permanent DNS names like  
 # primary.<deployment_id>.<enterprise_id>.internal and
 # node-1.<deployment_id>.<enterprise_id>.internal
+data "azurerm_private_dns_zone" "internal" {
+  name                = "${var.enterprise_id}.internal"
+  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+}
+
 resource "azurerm_private_dns_a_record" "primary" {
   name                = "primary.${var.deployment_id}"
-  zone_name           = "${var.enterprise_id}.internal"
-  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+  private_dns_zone_id = data.azurerm_private_dns_zone.internal.id
   ttl                 = 300
   records = [
     azurerm_network_interface.primary.private_ip_address
@@ -402,8 +408,7 @@ resource "azurerm_private_dns_a_record" "primary" {
 resource "azurerm_private_dns_a_record" "nodes" {
   count               = var.node_count
   name                = "node-${count.index + 1}.${var.deployment_id}"
-  zone_name           = "${var.enterprise_id}.internal"
-  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+  private_dns_zone_id = data.azurerm_private_dns_zone.internal.id
   ttl                 = 300
   records = [
     azurerm_network_interface.nodes[count.index].private_ip_address
@@ -484,7 +489,7 @@ module "backend_cert" {
   ingress_id             = var.ingress_id
   common_name            = local.ingress_fqdn
   pfx_password           = random_password.pfx_password.result
-  storage_account_name   = module.enterprise_core_info.storage_account_name
+  storage_account_id     = module.enterprise_core_info.storage_account_id
   storage_container_name = "repository"
   key_vault_id           = module.enterprise_core_info.vault_id
 }

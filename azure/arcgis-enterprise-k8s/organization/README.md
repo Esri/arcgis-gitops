@@ -32,6 +32,7 @@ The module retrieves the following secrets from the enterprise's Key Vault:
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Azure service principal credentials must be configured by ARM_CLIENT_ID, ARM_TENANT_ID,
   and ARM_CLIENT_SECRET environment variables.
 * ArcGIS Online credentials must be set by ARCGIS_ONLINE_PASSWORD and ARCGIS_ONLINE_USERNAME environment variables.
@@ -42,9 +43,9 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.58 |
-| helm | ~> 2.12 |
-| kubernetes | ~> 2.26 |
+| azurerm | ~> 5.16.0 |
+| helm | ~> 3.3.0 |
+| kubernetes | ~> 3.6.0 |
 | local | n/a |
 
 ## Modules

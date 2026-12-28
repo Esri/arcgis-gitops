@@ -34,6 +34,8 @@ the configuration store in a DynamoDB table, rather than on the EFS file system.
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The AWS resources for the deployment must be provisioned by Infrastructure terraform module for ArcGIS Server on Linux.
 
 On the machine where Terraform is executed:
@@ -73,7 +75,7 @@ The module reads the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Modules
 

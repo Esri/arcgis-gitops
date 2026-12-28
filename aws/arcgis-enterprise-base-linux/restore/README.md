@@ -8,6 +8,8 @@ The backup is retrieved from the backup S3 bucket of the enterprise specified by
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The base ArcGIS Enterprise must be configured on the deployment by application terraform module for base ArcGIS Enterprise on Linux.
 
 On the machine where Terraform is executed:

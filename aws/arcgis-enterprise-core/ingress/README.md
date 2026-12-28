@@ -36,6 +36,7 @@ The deployment's Monitoring Subsystem consists of:
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Python 3.8 or later with [AWS SDK for Python (Boto3)](https://aws.amazon.com/sdk-for-python/) package must be installed.
 * AWS credentials must be configured.
 
@@ -75,7 +76,7 @@ The module writes the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Modules
 

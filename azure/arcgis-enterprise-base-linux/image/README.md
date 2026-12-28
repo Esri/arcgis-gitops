@@ -25,7 +25,7 @@ and "${var.deployment_id}-vm-image-standby" Key Vault secrets.
 
 On the machine where Packer is executed:
 
-* Packer must be installed (the image workflow uses version `1.14.1`); run `packer init .` from this directory to install the required Azure plugin before building
+* Packer 1.16.3 or later. Run `packer init .` to install the Azure plugin (`~> 2.6.5`).
 * The build machine must have SSH connectivity to the temporary Azure VM used by Packer
 * Python 3.9 or later must be installed
 * azure-identity, azure-keyvault-secrets, azure-mgmt-compute, and azure-storage-blob Azure Python SDK packages must be installed

@@ -11,13 +11,13 @@ The module creates and configures Azure Container Registry for AKS cluster:
 
 ## Requirements
 
-Azure CLI must be installed on the machine where terraform is executed.
+Terraform 1.17.3 or later and Azure CLI must be installed.
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| azurerm | n/a |
+| azurerm | ~> 5.16.0 |
 | random | n/a |
 
 ## Modules

@@ -26,6 +26,8 @@ SSM documents created by the module:
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 On the machine where Terraform is executed:
 
 * Python 3.8 or later with [AWS SDK for Python (Boto3)](https://aws.amazon.com/sdk-for-python/) package must be installed
@@ -40,7 +42,7 @@ Before using the module, the repository S3 bucket must be created by infrastruct
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Modules
 

@@ -26,6 +26,8 @@ readiness, and the Terraform conversion/replacement plan before changing tiers.
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 Terraform with AzureRM credentials authorized to read image/metadata secrets and
 manage file-server resources. The owning deployment must supply an existing
 subnet with an NSG, user-assigned VM identity, Key Vault, and file-server image.
@@ -34,7 +36,7 @@ subnet with an NSG, user-assigned VM identity, Key Vault, and file-server image.
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.46 |
+| azurerm | ~> 5.16.0 |
 
 ## Modules
 

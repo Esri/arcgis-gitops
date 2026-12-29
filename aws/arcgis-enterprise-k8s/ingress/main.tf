@@ -20,15 +20,15 @@ terraform {
   required_providers {
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.26"
+      version = "~> 3.6.0"
     }
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.10"
+      version = "~> 6.75.0"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "aws" {
@@ -69,7 +69,7 @@ data "aws_lb" "arcgis_enterprise_ingress" {
   ]
 }
 
-resource "kubernetes_namespace" "arcgis_enterprise" {
+resource "kubernetes_namespace_v1" "arcgis_enterprise" {
   metadata {
     name = var.deployment_id
     # annotations = {
@@ -121,7 +121,7 @@ resource "kubernetes_ingress_v1" "arcgis_enterprise" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 

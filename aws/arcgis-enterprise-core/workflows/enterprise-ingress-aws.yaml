@@ -49,9 +49,9 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v5
-    - uses: hashicorp/setup-terraform@v4
+    - uses: hashicorp/setup-terraform@v4.0.1
       with:
-        terraform_version: "1.11.4"
+        terraform_version: "1.17.3"
     - name: Terraform Init
       id: terraform-init
       run: |

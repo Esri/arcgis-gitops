@@ -13,7 +13,7 @@
 # limitations under the License.
 
 data "azurerm_private_dns_zone" "blob_private_dns_zone" {
-  name = "privatelink.blob.core.windows.net"
+  name                = "privatelink.blob.core.windows.net"
   resource_group_name = "${var.enterprise_id}-infrastructure-core"
 }
 
@@ -41,7 +41,7 @@ resource "azurerm_storage_account" "deployment_storage" {
   location                        = var.azure_region
   account_tier                    = "Standard"
   account_replication_type        = "GRS"
-  public_network_access_enabled   = true
+  public_network_access           = "Enabled"
   shared_access_key_enabled       = false
   allow_nested_items_to_be_public = false
 

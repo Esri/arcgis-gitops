@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "terraform/arcgis/enterprise-base-windows/application.tfstate"
   }
@@ -20,12 +21,13 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.46"
+      version = "~> 5.16.0"
     }
   }
 }
 
 provider "azurerm" {
+  resource_provider_registrations = "legacy"
   features {
     resource_group {
       prevent_deletion_if_contains_resources = false

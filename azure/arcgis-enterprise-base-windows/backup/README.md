@@ -15,6 +15,8 @@ During recovery, restore the base deployment's protected file-server VM first. V
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The base ArcGIS Enterprise must be configured on the deployment by application terraform module
 for base ArcGIS Enterprise on Windows.
 
@@ -49,7 +51,7 @@ The module reads the following Key Vault secrets:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.46 |
+| azurerm | ~> 5.16.0 |
 
 ## Modules
 

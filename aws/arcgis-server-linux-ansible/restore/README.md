@@ -8,6 +8,8 @@ The backup is retrieved from the backup S3 bucket of the enterprise specified by
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The ArcGIS Server must be configured on the deployment by application terraform module for ArcGIS Server on Linux.
 
 On the machine where Terraform is executed:
@@ -24,7 +26,7 @@ The module retrieves the backup S3 bucket name and region from '/arcgis/${var.ba
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Modules
 

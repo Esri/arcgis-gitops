@@ -59,9 +59,9 @@ jobs:
     - name: Azure SDK for Python
       id: install-azure-sdk
       run: pip install azure-identity azure-keyvault-secrets azure-mgmt-compute azure-storage-blob
-    - uses: hashicorp/setup-terraform@v4
+    - uses: hashicorp/setup-terraform@v4.0.1
       with:
-        terraform_version: "1.11.4"
+        terraform_version: "1.17.3"
     - name: Run Terraform
       id: terraform
       run: |

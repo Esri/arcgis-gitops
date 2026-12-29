@@ -13,10 +13,12 @@
 # limitations under the License.
 
 packer {
+  required_version = ">= 1.16.3"
+
   required_plugins {
     azure = {
       source  = "github.com/hashicorp/azure"
-      version = "~> 2"
+      version = "~> 2.6.5"
     }
   }
 }

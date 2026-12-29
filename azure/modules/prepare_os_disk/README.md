@@ -44,7 +44,7 @@ OS-disk recovery is required; do not shrink partitions as rollback.
 ## Requirements
 
 - Terraform and the Azure providers used by the calling infrastructure; the base
-  Windows template requires Terraform 1.11 or later.
+  Windows template requires Terraform 1.17.3 or later.
 - Python 3.9 or later and the repository's Azure SDK dependencies, with
   `azure/scripts` on `PYTHONPATH`.
 - Existing Azure authorization to discover tagged deployment VMs, read the

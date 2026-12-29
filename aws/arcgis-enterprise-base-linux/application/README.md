@@ -36,6 +36,8 @@ This setting is independent of config_store_type and does not migrate existing P
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The AWS resources for the deployment must be provisioned by Infrastructure terraform module for base ArcGIS Enterprise on Linux.
 
 On the machine where Terraform is executed:
@@ -75,7 +77,7 @@ The module reads the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Modules
 

@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "arcgis-enterprise/azure/automation-chef.tfstate"
   }
@@ -20,13 +21,14 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.58"
+      version = "~> 5.16.0"
     }
   }
 }
 
 provider "azurerm" {
-  storage_use_azuread = true
+  resource_provider_registrations = "legacy"
+  storage_use_azuread             = true
   features {
   }
 }

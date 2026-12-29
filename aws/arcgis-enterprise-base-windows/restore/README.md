@@ -10,6 +10,8 @@ Staging uses the target deployment's namespace and fileserver at `\\${fileserver
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The base ArcGIS Enterprise must be configured on the deployment by application terraform module for base ArcGIS Enterprise on Windows.
 
 On the machine where Terraform is executed:
@@ -33,7 +35,7 @@ The module reads the following SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Modules
 

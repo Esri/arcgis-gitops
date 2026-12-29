@@ -20,23 +20,24 @@ terraform {
   required_providers {
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 2.6"
+      version = "~> 2.14.0"
     }
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.46"
+      version = "~> 5.16.0"
     }
     tls = {
       source  = "hashicorp/tls"
-      version = "~> 4.2"
+      version = "~> 4.4.2"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "azurerm" {
-  storage_use_azuread = true
+  resource_provider_registrations = "legacy"
+  storage_use_azuread             = true
   features {
     resource_group {
       prevent_deletion_if_contains_resources = false
@@ -231,11 +232,15 @@ resource "azurerm_key_vault_secret" "deployment_url" {
 # So the VMS can be addressed by their permanent DNS names like  
 # primary.<deployment_id>.<enterprise_id>.internal and
 # standby.<deployment_id>.<enterprise_id>.internal
+data "azurerm_private_dns_zone" "internal" {
+  name                = "${var.enterprise_id}.internal"
+  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+}
+
 resource "azurerm_private_dns_a_record" "fqdn" {
   count               = length(azurerm_network_interface.nics)
   name                = "${local.vm_roles[count.index]}.${var.deployment_id}"
-  zone_name           = "${var.enterprise_id}.internal"
-  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+  private_dns_zone_id = data.azurerm_private_dns_zone.internal.id
   ttl                 = 300
   records = [
     azurerm_network_interface.nics[count.index].private_ip_address
@@ -572,7 +577,7 @@ module "backend_cert" {
   ingress_id             = var.ingress_id
   key_vault_id           = module.enterprise_core_info.vault_id
   pfx_password           = random_password.pfx_password.result
-  storage_account_name   = module.enterprise_core_info.storage_account_name
+  storage_account_id     = module.enterprise_core_info.storage_account_id
   storage_container_name = "repository"
 }
 

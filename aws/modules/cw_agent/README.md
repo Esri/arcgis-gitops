@@ -16,6 +16,8 @@ command ID in SSM before reapplying.
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The S3 bucket for the SSM command output is retrieved from "/arcgis/{var.enterprise_id}/s3/logs" SSM parameter.
 
 On the machine where Terraform is executed:
@@ -29,7 +31,7 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 | null | n/a |
 
 ## Resources

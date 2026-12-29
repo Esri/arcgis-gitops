@@ -71,8 +71,8 @@ The Application Gateway's monitoring subsystem consists of:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.58 |
-| tls | ~> 4.2 |
+| azurerm | ~> 5.16.0 |
+| tls | ~> 4.4.2 |
 
 ## Modules
 

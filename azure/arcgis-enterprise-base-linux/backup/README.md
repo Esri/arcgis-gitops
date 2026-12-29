@@ -9,6 +9,8 @@ The Portal for ArcGIS content store backups are stored in "content-backups" blob
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The base ArcGIS Enterprise must be configured on the deployment by application terraform module
 for base ArcGIS Enterprise on Linux.
 
@@ -23,7 +25,7 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.46 |
+| azurerm | ~> 5.16.0 |
 
 ## Modules
 

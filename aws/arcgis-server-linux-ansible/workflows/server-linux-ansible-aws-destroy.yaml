@@ -50,9 +50,9 @@ jobs:
       - name: Install boto3
         id: install-boto3
         run: pip install boto3
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@v4.0.1
         with:
-          terraform_version: "1.11.4"
+          terraform_version: "1.17.3"
       - name: Destroy Application
         id: application-destroy
         working-directory: aws/arcgis-server-linux-ansible/application

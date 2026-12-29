@@ -50,7 +50,7 @@ All the created Azure resources are tagged with ArcGISEnterpriseID and ArcGISDep
 
 On the machine where Terraform is executed:
 
-* Terraform 1.11.0 or later must be installed, as required by the shared `base_vm` module
+* Terraform 1.17.3 or later must be installed, as required by the shared `base_vm` module
 * Python 3.9 or later must be installed
 * azure-identity, azure-keyvault-secrets, azure-mgmt-compute, and azure-storage-blob Azure Python SDK packages must be installed
 * Path to azure/scripts directory must be added to PYTHONPATH
@@ -94,11 +94,11 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azapi | ~> 2.6 |
-| azurerm | ~> 4.46 |
+| azapi | ~> 2.14.0 |
+| azurerm | ~> 5.16.0 |
 | null | n/a |
 | random | n/a |
-| tls | ~> 4.2 |
+| tls | ~> 4.4.2 |
 
 ## Modules
 

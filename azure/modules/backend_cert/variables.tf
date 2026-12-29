@@ -51,8 +51,8 @@ variable "pfx_password" {
   sensitive   = true
 }
 
-variable "storage_account_name" {
-  description = "Name of the storage account where the backend certificate will be stored."
+variable "storage_account_id" {
+  description = "Resource ID of the storage account where the backend certificate will be stored."
   type        = string
 }
 

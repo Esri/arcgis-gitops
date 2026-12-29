@@ -13,16 +13,16 @@
 # limitations under the License.
 
 terraform {
-  required_version = ">= 1.9"
+  required_version = ">= 1.17.3"
 
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.46"
+      version = "~> 5.16.0"
     }
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 2.6"
+      version = "~> 2.14.0"
     }
   }
 }

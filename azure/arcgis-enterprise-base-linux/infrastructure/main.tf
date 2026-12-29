@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "terraform/arcgis/enterprise-base-linux/infrastructure.tfstate"
   }
@@ -20,21 +21,22 @@ terraform {
   required_providers {
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 2.6"
+      version = "~> 2.14.0"
     }
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.46"
+      version = "~> 5.16.0"
     }
     tls = {
       source  = "hashicorp/tls"
-      version = "~> 4.2"
+      version = "~> 4.4.2"
     }
   }
 }
 
 provider "azurerm" {
-  storage_use_azuread = true
+  resource_provider_registrations = "legacy"
+  storage_use_azuread             = true
   features {
     resource_group {
       prevent_deletion_if_contains_resources = false
@@ -550,10 +552,14 @@ resource "azurerm_role_assignment" "servicebus_vm_identity" {
 }
 
 # Create DNS records for VMs
+data "azurerm_private_dns_zone" "internal" {
+  name                = "${var.enterprise_id}.internal"
+  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+}
+
 resource "azurerm_private_dns_a_record" "primary" {
   name                = "primary.${var.deployment_id}"
-  zone_name           = "${var.enterprise_id}.internal"
-  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+  private_dns_zone_id = data.azurerm_private_dns_zone.internal.id
   ttl                 = 300
   records = [
     azurerm_network_interface.primary.private_ip_address
@@ -563,8 +569,7 @@ resource "azurerm_private_dns_a_record" "primary" {
 resource "azurerm_private_dns_a_record" "standby" {
   count               = var.is_ha ? 1 : 0
   name                = "standby.${var.deployment_id}"
-  zone_name           = "${var.enterprise_id}.internal"
-  resource_group_name = "${var.enterprise_id}-infrastructure-core"
+  private_dns_zone_id = data.azurerm_private_dns_zone.internal.id
   ttl                 = 300
   records = [
     azurerm_network_interface.standby[0].private_ip_address
@@ -623,7 +628,7 @@ module "primary_backend_cert" {
   ingress_id             = var.ingress_id
   key_vault_id           = module.enterprise_core_info.vault_id
   pfx_password           = random_password.pfx_password.result
-  storage_account_name   = module.enterprise_core_info.storage_account_name
+  storage_account_id     = module.enterprise_core_info.storage_account_id
   storage_container_name = "repository"
 }
 
@@ -635,7 +640,7 @@ module "standby_backend_cert" {
   ingress_id             = var.ingress_id
   key_vault_id           = module.enterprise_core_info.vault_id
   pfx_password           = random_password.pfx_password.result
-  storage_account_name   = module.enterprise_core_info.storage_account_name
+  storage_account_id     = module.enterprise_core_info.storage_account_id
   storage_container_name = "repository"
 }
 

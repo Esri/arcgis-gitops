@@ -39,12 +39,12 @@ ID of the built AMI is saved in "/arcgis/${var.enterprise_id}/images/${var.deplo
 
 On the machine where Packer is executed:
 
+* Packer 1.16.3 or later. Run `packer init .` to install the Amazon plugin (`~> 1.8.4`).
 * The working directory must be set to `aws/arcgis-server-linux-ansible/image` relative to the repository root, because provisioners use relative `scripts/` paths
-* Packer with the Amazon plugin initialized using `packer init` for this image directory
 * Bash, GNU `base64` (including `-w0`), and `jq`
-* Python compatible with the installed `ansible-core` version, with the [AWS SDK for Python (Boto3)](https://aws.amazon.com/sdk-for-python/) package installed
+* Python compatible with the installed `ansible-core` version, with the [AWS SDK for Python (Boto3)](https://aws.amazon.com/sdk-for-python/) and `requests` packages installed; `s3_copy_files` requires Requests through the patch notification helper
 * Path to aws/scripts directory must be added to PYTHONPATH
-* Ansible with `ansible-core` 2.16 or later must be installed; the supplied workflow installs the Ansible 9.x distribution (`ansible>=9.0,<10.0`), which includes `ansible-core` 2.16
+* Install Ansible 15.1.0 (`ansible-core` 2.22) on controller Python 3.13 or later, as in the supplied workflow
 * arcgis.common, arcgis.server, and arcgis.webadaptor Ansible collections must be installed
 * AWS CLI must be installed and configured
 * AWS credentials must be configured

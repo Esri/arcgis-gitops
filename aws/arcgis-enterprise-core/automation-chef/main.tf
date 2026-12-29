@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
- terraform {
+terraform {
   backend "s3" {
     key = "arcgis-enterprise/aws/automation-chef.tfstate"
   }
@@ -20,11 +20,11 @@
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.10"
+      version = "~> 6.75.0"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "aws" {

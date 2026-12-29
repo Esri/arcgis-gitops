@@ -25,7 +25,8 @@ The same application gallery image version ID is saved in the `${var.deployment_
 
 On the machine where Packer is executed:
 
-* Packer and Azure CLI must be installed
+* Packer 1.16.3 or later. Run `packer init .` to install the Azure plugin (`~> 2.6.5`).
+* Azure CLI must be installed
 * Python 3.9 or later must be installed
 * azure-identity, azure-keyvault-secrets, azure-mgmt-compute, and azure-storage-blob Azure Python SDK packages must be installed
 * Path to azure/scripts directory must be added to PYTHONPATH

@@ -32,5 +32,5 @@ output "helm_charts_version" {
 
 output "helm_charts_path" {
   description = "Path to the Helm Charts for ArcGIS Enterprise on Kubernetes"
-  value       = "${var.install_dir}/${local.helm_charts_version}"
+  value       = data.external.chart_package.result.directory
 }

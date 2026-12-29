@@ -7,6 +7,8 @@ The module deploys ArcGIS Enterprise on Kubernetes in an Azure AKS cluster and c
 The module uses the Helm Charts for ArcGIS Enterprise on Kubernetes.
 The Helm charts package for the ArcGIS Enterprise version used by the deployment
 is downloaded from My Esri and extracted in the module's `helm-charts/arcgis-enterprise/<Helm charts version>` directory.
+The chart is prepared during planning so that the Helm provider can load it.
+Plans and refreshes on fresh runners may download the chart, including during destroy.
 
 The module:
 
@@ -32,6 +34,7 @@ The module retrieves the following secrets from the enterprise's Key Vault:
 
 On the machine where Terraform is executed:
 
+* Terraform 1.17.3 or later.
 * Azure service principal credentials must be configured by ARM_CLIENT_ID, ARM_TENANT_ID,
   and ARM_CLIENT_SECRET environment variables.
 * ArcGIS Online credentials must be set by ARCGIS_ONLINE_PASSWORD and ARCGIS_ONLINE_USERNAME environment variables.
@@ -42,9 +45,10 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.58 |
-| helm | ~> 2.12 |
-| kubernetes | ~> 2.26 |
+| azurerm | ~> 5.16.0 |
+| external | n/a |
+| helm | ~> 3.3.0 |
+| kubernetes | ~> 3.6.0 |
 | local | n/a |
 
 ## Modules
@@ -62,8 +66,8 @@ On the machine where Terraform is executed:
 | Name | Type |
 |------|------|
 | [helm_release.arcgis_enterprise](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
-| [kubernetes_pod.enterprise_admin_cli](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/pod) | resource |
-| [kubernetes_secret.admin_cli_credentials](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/secret) | resource |
+| [kubernetes_pod_v1.enterprise_admin_cli](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/pod_v1) | resource |
+| [kubernetes_secret_v1.admin_cli_credentials](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/secret_v1) | resource |
 | [local_sensitive_file.cloud_config_json_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/sensitive_file) | resource |
 | [local_sensitive_file.license_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/sensitive_file) | resource |
 | [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) | data source |
@@ -92,7 +96,7 @@ On the machine where Terraform is executed:
 | configure_enterprise_org | Configure ArcGIS Enterprise on Kubernetes organization | `bool` | `true` | no |
 | configure_wait_time_min | Organization admin URL validation timeout in minutes | `number` | `15` | no |
 | deployment_id | ArcGIS Enterprise deployment ID | `string` | `"enterprise-k8s"` | no |
-| enterprise_admin_cli_version | ArcGIS Enterprise Admin CLI image tag | `string` | `"0.5.0"` | no |
+| enterprise_admin_cli_version | ArcGIS Enterprise Admin CLI image tag | `string` | `"0.6.0"` | no |
 | enterprise_id | ArcGIS Enterprise ID | `string` | `"arcgis"` | no |
 | image_repository_prefix | Prefix of images in ACR repositories | `string` | `"docker-hub/esridocker"` | no |
 | k8s_cluster_domain | Kubernetes cluster domain | `string` | `"cluster.local"` | no |

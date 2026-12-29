@@ -12,6 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+terraform {
+  required_version = ">= 1.17.3"
+
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 5.16.0"
+    }
+  }
+}
+
 data "azurerm_key_vault_secret" "ca_private_key" {
   name         = "${var.ingress_id}-ca-private-key"
   key_vault_id = var.key_vault_id
@@ -104,11 +115,10 @@ resource "terraform_data" "generate_pfx" {
 
 # Upload the PFX cert to Azure Blob Storage
 resource "azurerm_storage_blob" "pfx_cert" {
-  name                   = "software/certificates/${var.deployment_id}/${var.common_name}.pfx"
-  storage_account_name   = var.storage_account_name
-  storage_container_name = var.storage_container_name
-  source                 = pathexpand("${path.module}/${var.common_name}.pfx")
-  type                   = "Block"
+  name                 = "software/certificates/${var.deployment_id}/${var.common_name}.pfx"
+  storage_container_id = "${var.storage_account_id}/blobServices/default/containers/${var.storage_container_name}"
+  source               = pathexpand("${path.module}/${var.common_name}.pfx")
+  type                 = "Block"
 
   depends_on = [
     terraform_data.generate_pfx

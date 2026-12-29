@@ -6,6 +6,8 @@ The module uses community.aws.aws_ssm connection plugin to connect to EC2 instan
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The name of the S3 bucket used by the SSM connection for file transfers is retrieved from "/arcgis/{var.enterprise_id}/s3/logs" SSM parameter.
 
 On the machine where Terraform is executed:
@@ -19,7 +21,7 @@ On the machine where Terraform is executed:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 | local | n/a |
 | null | n/a |
 

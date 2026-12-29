@@ -14,6 +14,8 @@ If the dedicated file-server VM or data disk was lost, first restore the `filese
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The base ArcGIS Enterprise must be configured on the deployment by application terraform module for base ArcGIS Enterprise on Windows.
 
 The user assigned managed identity assigned to the VMs must have Storage Blob Data Owner role on
@@ -53,7 +55,7 @@ The module reads the following Key Vault secrets:
 
 | Name | Version |
 |------|---------|
-| azurerm | ~> 4.46 |
+| azurerm | ~> 5.16.0 |
 
 ## Modules
 

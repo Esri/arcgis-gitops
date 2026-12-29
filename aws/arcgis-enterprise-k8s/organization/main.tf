@@ -20,23 +20,23 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.10"
+      version = "~> 6.75.0"
     }
     helm = {
       source  = "hashicorp/helm"
-      version = "~> 2.12"
+      version = "~> 3.3.0"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.26"
+      version = "~> 3.6.0"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "helm" {
-  kubernetes {
+  kubernetes = {
     config_path = "~/.kube/config"
   }
 }
@@ -85,7 +85,7 @@ locals {
   manifest_file_path = "./manifests/arcgis-enterprise-k8s-files-${var.arcgis_version}.json"
 }
 
-resource "kubernetes_secret" "admin_cli_credentials" {
+resource "kubernetes_secret_v1" "admin_cli_credentials" {
   metadata {
     name      = "admin-cli-credentials"
     namespace = var.deployment_id
@@ -98,7 +98,7 @@ resource "kubernetes_secret" "admin_cli_credentials" {
 }
 
 # Kubernetes pod used to execute Enterprise Admin CLI commands using "kubectl exec".
-resource "kubernetes_pod" "enterprise_admin_cli" {
+resource "kubernetes_pod_v1" "enterprise_admin_cli" {
   metadata {
     name      = "enterprise-admin-cli"
     namespace = var.deployment_id
@@ -117,7 +117,7 @@ resource "kubernetes_pod" "enterprise_admin_cli" {
         name = "ARCGIS_ENTERPRISE_USER"
         value_from {
           secret_key_ref {
-            name = kubernetes_secret.admin_cli_credentials.metadata[0].name
+            name = kubernetes_secret_v1.admin_cli_credentials.metadata[0].name
             key  = "username"
           }
         }
@@ -148,14 +148,14 @@ resource "kubernetes_pod" "enterprise_admin_cli" {
     volume {
       name = "admin-cli-credentials"
       secret {
-        secret_name = kubernetes_secret.admin_cli_credentials.metadata[0].name
+        secret_name = kubernetes_secret_v1.admin_cli_credentials.metadata[0].name
       }
     }
     restart_policy = "Always"
   }
 
   depends_on = [
-    kubernetes_secret.admin_cli_credentials
+    kubernetes_secret_v1.admin_cli_credentials
   ]
 }
 
@@ -220,20 +220,20 @@ resource "helm_release" "arcgis_enterprise" {
   namespace = var.deployment_id
   timeout   = 21600 # 6 hours
 
-  set_sensitive {
-    name  = "configure.admin.password"
-    value = var.admin_password
-  }
-
-  set_sensitive {
-    name  = "configure.securityQuestionAnswer"
-    value = var.security_question_answer
-  }
-
-  set_sensitive {
-    name  = "upgrade.token"
-    value = var.upgrade_token
-  }
+  set_sensitive = [
+    {
+      name  = "configure.admin.password"
+      value = var.admin_password
+    },
+    {
+      name  = "configure.securityQuestionAnswer"
+      value = var.security_question_answer
+    },
+    {
+      name  = "upgrade.token"
+      value = var.upgrade_token
+    },
+  ]
 
   values = [
     module.helm_charts.configure_yaml_content,
@@ -289,14 +289,14 @@ resource "helm_release" "arcgis_enterprise" {
   depends_on = [
     local_sensitive_file.license_file,
     local_sensitive_file.cloud_config_json_file,
-    kubernetes_pod.enterprise_admin_cli
+    kubernetes_pod_v1.enterprise_admin_cli
   ]
 }
 
 module "update_dr_settings" {
   source        = "./modules/cli-command"
   namespace     = var.deployment_id
-  admin_cli_pod = kubernetes_pod.enterprise_admin_cli.metadata[0].name
+  admin_cli_pod = kubernetes_pod_v1.enterprise_admin_cli.metadata[0].name
   command = [
     "gis", "update-dr-settings",
     "--storage-class", var.staging_volume_class,
@@ -314,7 +314,7 @@ module "register_s3_backup_store" {
   count = local.configure_cloud_stores ? 1 : 0
   source        = "./modules/cli-command"
   namespace     = var.deployment_id
-  admin_cli_pod = kubernetes_pod.enterprise_admin_cli.metadata[0].name
+  admin_cli_pod = kubernetes_pod_v1.enterprise_admin_cli.metadata[0].name
   command = [
     "gis", "register-s3-backup-store",
     "--store", local.backup_store,
@@ -332,7 +332,7 @@ module "register_s3_backup_store" {
 #   count = local.configure_cloud_stores ? 0 : 1
 #   source        = "./modules/cli-command"
 #   namespace     = var.deployment_id
-#   admin_cli_pod = kubernetes_pod.enterprise_admin_cli.metadata[0].name
+#   admin_cli_pod = kubernetes_pod_v1.enterprise_admin_cli.metadata[0].name
 #   command = [
 #     "gis", "register-pv-backup-store",
 #     "--store", "pv-backup-store",

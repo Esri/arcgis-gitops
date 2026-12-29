@@ -20,18 +20,19 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.58"
+      version = "~> 5.16.0"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.26"
+      version = "~> 3.6.0"
     }
   }
 
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.17.3"
 }
 
 provider "azurerm" {
+  resource_provider_registrations = "legacy"
   features {}
 }
 
@@ -86,14 +87,14 @@ resource "azurerm_application_load_balancer_frontend" "public_frontend" {
 }
 
 # Create a namespace for the deployment
-resource "kubernetes_namespace" "arcgis_enterprise" {
+resource "kubernetes_namespace_v1" "arcgis_enterprise" {
   metadata {
     name = local.namespace
   }
 }
 
 # Create a secret with the TLS certificate for the HTTPS listener
-resource "kubernetes_secret" "listener_tls_secret" {
+resource "kubernetes_secret_v1" "listener_tls_secret" {
   metadata {
     namespace = local.namespace
     name      = local.listener_tls_secret
@@ -107,12 +108,12 @@ resource "kubernetes_secret" "listener_tls_secret" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 
 # Create a secret with the CA certificate for the backend TLS policy
-resource "kubernetes_secret" "ca_bundle_secret" {
+resource "kubernetes_secret_v1" "ca_bundle_secret" {
   metadata {
     namespace = local.namespace
     name      = local.ca_bundle_secret
@@ -123,7 +124,7 @@ resource "kubernetes_secret" "ca_bundle_secret" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 
@@ -169,8 +170,8 @@ resource "kubernetes_manifest" "gateway" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise,
-    kubernetes_secret.listener_tls_secret
+    kubernetes_namespace_v1.arcgis_enterprise,
+    kubernetes_secret_v1.listener_tls_secret
   ]
 }
 
@@ -242,8 +243,8 @@ resource "kubernetes_manifest" "tls_policy" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise,
-    kubernetes_secret.ca_bundle_secret
+    kubernetes_namespace_v1.arcgis_enterprise,
+    kubernetes_secret_v1.ca_bundle_secret
   ]
 }
 
@@ -284,7 +285,7 @@ resource "kubernetes_manifest" "health_check_policy" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 
@@ -336,18 +337,16 @@ resource "azurerm_private_dns_zone" "ingress_fqdn" {
 
 # Private DNS Zone Virtual Network Link
 resource "azurerm_private_dns_zone_virtual_network_link" "dns_vnet_link" {
-  name                  = azurerm_private_dns_zone.ingress_fqdn.name
-  resource_group_name   = azurerm_resource_group.deployment_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.ingress_fqdn.name
-  virtual_network_id    = module.enterprise_core_info.vnet_id
+  name                = azurerm_private_dns_zone.ingress_fqdn.name
+  private_dns_zone_id = azurerm_private_dns_zone.ingress_fqdn.id
+  virtual_network_id  = module.enterprise_core_info.vnet_id
 }
 
 # Create a record in the private DNS zone that points the ingress FQDN 
 # to the Application Gateway's frontend DNS name.
 resource "azurerm_private_dns_cname_record" "private_cname" {
   name                = local.cname_record
-  zone_name           = azurerm_private_dns_zone.ingress_fqdn.name
-  resource_group_name = azurerm_resource_group.deployment_rg.name
+  private_dns_zone_id = azurerm_private_dns_zone.ingress_fqdn.id
   ttl                 = 3600
   record              = azurerm_application_load_balancer_frontend.public_frontend.fully_qualified_domain_name
 }

@@ -6,6 +6,8 @@ The module runs WebGISDR utility with 'export' option on primary EC2 instance of
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
 The base ArcGIS Enterprise must be configured on the deployment by application terraform module for base ArcGIS Enterprise on Linux.
 
 On the machine where Terraform is executed:

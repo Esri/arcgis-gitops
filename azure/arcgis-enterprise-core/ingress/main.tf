@@ -13,6 +13,7 @@
 # limitations under the License.
 
 terraform {
+  required_version = ">= 1.17.3"
   backend "azurerm" {
     key = "arcgis/azure/enterprise-ingress/ingress.tfstate"
   }
@@ -20,16 +21,17 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.58"
+      version = "~> 5.16.0"
     }
     tls = {
       source  = "hashicorp/tls"
-      version = "~> 4.2"
+      version = "~> 4.4.2"
     }
   }
 }
 
 provider "azurerm" {
+  resource_provider_registrations = "legacy"
   features {
     resource_group {
       prevent_deletion_if_contains_resources = false
@@ -456,18 +458,16 @@ resource "azurerm_private_dns_zone" "ingress_fqdn" {
 
 # Private DNS Zone Virtual Network Link
 resource "azurerm_private_dns_zone_virtual_network_link" "dns_vnet_link" {
-  name                  = "ingress-fqdn"
-  resource_group_name   = azurerm_resource_group.deployment_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.ingress_fqdn.name
-  virtual_network_id    = module.enterprise_core_info.vnet_id
+  name                = "ingress-fqdn"
+  private_dns_zone_id = azurerm_private_dns_zone.ingress_fqdn.id
+  virtual_network_id  = module.enterprise_core_info.vnet_id
 }
 
 # Create a record in the private hosted zone that points the ingress FQDN 
 # to the Application Gateway's frontend private IP.
 resource "azurerm_private_dns_a_record" "ingress_fqdn" {
   name                = "@" # Use "@" to denote the root of the DNS zone
-  zone_name           = azurerm_private_dns_zone.ingress_fqdn.name
-  resource_group_name = azurerm_resource_group.deployment_rg.name
+  private_dns_zone_id = azurerm_private_dns_zone.ingress_fqdn.id
   ttl                 = 3600
   records = [
     var.ingress_private_ip

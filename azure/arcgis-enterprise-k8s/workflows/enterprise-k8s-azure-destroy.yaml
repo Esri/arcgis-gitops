@@ -64,9 +64,9 @@ jobs:
           az login --service-principal -u $ARM_CLIENT_ID -p $ARM_CLIENT_SECRET --tenant $ARM_TENANT_ID
           az account set --subscription $ARM_SUBSCRIPTION_ID
           az aks get-credentials --resource-group "$ENTERPRISE_ID"-k8s-cluster --name $ENTERPRISE_ID --overwrite-existing
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@v4.0.1
         with:
-          terraform_version: "1.11.4"
+          terraform_version: "1.17.3"
       - name: Destroy Organization
         id: destroy-organization
         working-directory: azure/arcgis-enterprise-k8s/organization

@@ -27,6 +27,8 @@ Ids of the created AWS resources are stored in SSM parameters:
 
 ## Requirements
 
+* Terraform 1.17.3 or later.
+
  On the machine where Terraform is executed:
 
 * AWS credentials must be configured.
@@ -36,7 +38,7 @@ Ids of the created AWS resources are stored in SSM parameters:
 
 | Name | Version |
 |------|---------|
-| aws | ~> 6.10 |
+| aws | ~> 6.75.0 |
 
 ## Resources
 

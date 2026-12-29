@@ -87,14 +87,14 @@ resource "azurerm_application_load_balancer_frontend" "public_frontend" {
 }
 
 # Create a namespace for the deployment
-resource "kubernetes_namespace" "arcgis_enterprise" {
+resource "kubernetes_namespace_v1" "arcgis_enterprise" {
   metadata {
     name = local.namespace
   }
 }
 
 # Create a secret with the TLS certificate for the HTTPS listener
-resource "kubernetes_secret" "listener_tls_secret" {
+resource "kubernetes_secret_v1" "listener_tls_secret" {
   metadata {
     namespace = local.namespace
     name      = local.listener_tls_secret
@@ -108,12 +108,12 @@ resource "kubernetes_secret" "listener_tls_secret" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 
 # Create a secret with the CA certificate for the backend TLS policy
-resource "kubernetes_secret" "ca_bundle_secret" {
+resource "kubernetes_secret_v1" "ca_bundle_secret" {
   metadata {
     namespace = local.namespace
     name      = local.ca_bundle_secret
@@ -124,7 +124,7 @@ resource "kubernetes_secret" "ca_bundle_secret" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 
@@ -170,8 +170,8 @@ resource "kubernetes_manifest" "gateway" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise,
-    kubernetes_secret.listener_tls_secret
+    kubernetes_namespace_v1.arcgis_enterprise,
+    kubernetes_secret_v1.listener_tls_secret
   ]
 }
 
@@ -243,8 +243,8 @@ resource "kubernetes_manifest" "tls_policy" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise,
-    kubernetes_secret.ca_bundle_secret
+    kubernetes_namespace_v1.arcgis_enterprise,
+    kubernetes_secret_v1.ca_bundle_secret
   ]
 }
 
@@ -285,7 +285,7 @@ resource "kubernetes_manifest" "health_check_policy" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 

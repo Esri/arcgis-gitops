@@ -145,7 +145,7 @@ variable "deployment_id" {
 variable "enterprise_admin_cli_version" {
   description = "ArcGIS Enterprise Admin CLI image tag"
   type        = string
-  default     = "0.5.0"
+  default     = "0.6.0"
 }
 
 variable "enterprise_id" {

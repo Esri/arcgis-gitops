@@ -69,7 +69,7 @@ data "aws_lb" "arcgis_enterprise_ingress" {
   ]
 }
 
-resource "kubernetes_namespace" "arcgis_enterprise" {
+resource "kubernetes_namespace_v1" "arcgis_enterprise" {
   metadata {
     name = var.deployment_id
     # annotations = {
@@ -121,7 +121,7 @@ resource "kubernetes_ingress_v1" "arcgis_enterprise" {
   }
 
   depends_on = [
-    kubernetes_namespace.arcgis_enterprise
+    kubernetes_namespace_v1.arcgis_enterprise
   ]
 }
 

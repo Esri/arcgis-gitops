@@ -46,8 +46,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - name: Install Boto3 and Ansible
-        run: python -m pip install boto3 "ansible==15.1.0"
+      - name: Install Boto3, Requests, and Ansible
+        run: python -m pip install boto3 requests "ansible==15.1.0"
       - uses: hashicorp/setup-packer@v3.4.0
         with:
           version: "1.16.3"

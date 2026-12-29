@@ -7,6 +7,8 @@ The module deploys ArcGIS Enterprise on Kubernetes in Amazon EKS cluster and cre
 The module uses the Helm Charts for ArcGIS Enterprise on Kubernetes.
 The Helm charts package for the ArcGIS Enterprise version used by the deployment
 is downloaded from My Esri and extracted in the module's `helm-charts/arcgis-enterprise/<Helm charts version>` directory.
+The chart is prepared during planning so that the Helm provider can load it.
+Plans and refreshes on fresh runners may download the chart, including during destroy.
 
 The module creates a Kubernetes pod to execute Enterprise Admin CLI commands and updates the DR settings to use the specified storage class and size for staging volume.
 The module also creates an S3 bucket for the organization object store, registers it with the deployment,
@@ -38,6 +40,7 @@ The module reads the following SSM parameters:
 | Name | Version |
 |------|---------|
 | aws | ~> 6.75.0 |
+| external | n/a |
 | helm | ~> 3.3.0 |
 | kubernetes | ~> 3.6.0 |
 | local | n/a |
@@ -57,8 +60,8 @@ The module reads the following SSM parameters:
 |------|------|
 | [aws_s3_bucket.object_store](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket) | resource |
 | [helm_release.arcgis_enterprise](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release) | resource |
-| [kubernetes_pod.enterprise_admin_cli](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/pod) | resource |
-| [kubernetes_secret.admin_cli_credentials](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/secret) | resource |
+| [kubernetes_pod_v1.enterprise_admin_cli](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/pod_v1) | resource |
+| [kubernetes_secret_v1.admin_cli_credentials](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/secret_v1) | resource |
 | [local_sensitive_file.cloud_config_json_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/sensitive_file) | resource |
 | [local_sensitive_file.license_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/sensitive_file) | resource |
 | [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/caller_identity) | data source |
@@ -85,7 +88,7 @@ The module reads the following SSM parameters:
 | configure_enterprise_org | Configure ArcGIS Enterprise on Kubernetes organization | `bool` | `true` | no |
 | configure_wait_time_min | Organization admin URL validation timeout in minutes | `number` | `15` | no |
 | deployment_id | ArcGIS Enterprise deployment ID | `string` | `"enterprise-k8s"` | no |
-| enterprise_admin_cli_version | ArcGIS Enterprise Admin CLI image tag | `string` | `"0.5.0"` | no |
+| enterprise_admin_cli_version | ArcGIS Enterprise Admin CLI image tag | `string` | `"0.6.0"` | no |
 | enterprise_id | ArcGIS Enterprise ID | `string` | `"arcgis"` | no |
 | image_repository_prefix | Prefix of images in ECR repositories | `string` | `"docker-hub/esridocker"` | no |
 | k8s_cluster_domain | Kubernetes cluster domain | `string` | `"cluster.local"` | no |

@@ -245,7 +245,7 @@ variable "backup_job_timeout" {
 variable "enterprise_admin_cli_version" {
   description = "ArcGIS Enterprise Admin CLI image tag"
   type        = string
-  default     = "0.5.0"
+  default     = "0.6.0"
 }
 
 variable "storage" {

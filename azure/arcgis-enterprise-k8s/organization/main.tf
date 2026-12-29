@@ -99,7 +99,7 @@ module "enterprise_core_info" {
 }
 
 # Kubernetes secret with ArcGIS Enterprise credentials used by the Enterprise Admin CLI pod.
-resource "kubernetes_secret" "admin_cli_credentials" {
+resource "kubernetes_secret_v1" "admin_cli_credentials" {
   metadata {
     name      = "admin-cli-credentials"
     namespace = var.deployment_id
@@ -112,7 +112,7 @@ resource "kubernetes_secret" "admin_cli_credentials" {
 }
 
 # Kubernetes pod used to execute Enterprise Admin CLI commands using "kubectl exec".
-resource "kubernetes_pod" "enterprise_admin_cli" {
+resource "kubernetes_pod_v1" "enterprise_admin_cli" {
   metadata {
     name      = "enterprise-admin-cli"
     namespace = var.deployment_id
@@ -131,7 +131,7 @@ resource "kubernetes_pod" "enterprise_admin_cli" {
         name = "ARCGIS_ENTERPRISE_USER"
         value_from {
           secret_key_ref {
-            name = kubernetes_secret.admin_cli_credentials.metadata[0].name
+            name = kubernetes_secret_v1.admin_cli_credentials.metadata[0].name
             key  = "username"
           }
         }
@@ -162,14 +162,14 @@ resource "kubernetes_pod" "enterprise_admin_cli" {
     volume {
       name = "admin-cli-credentials"
       secret {
-        secret_name = kubernetes_secret.admin_cli_credentials.metadata[0].name
+        secret_name = kubernetes_secret_v1.admin_cli_credentials.metadata[0].name
       }
     }
     restart_policy = "Always"
   }
 
   depends_on = [
-    kubernetes_secret.admin_cli_credentials
+    kubernetes_secret_v1.admin_cli_credentials
   ]
 }
 
@@ -294,7 +294,7 @@ resource "helm_release" "arcgis_enterprise" {
     module.helm_charts,
     local_sensitive_file.license_file,
     local_sensitive_file.cloud_config_json_file,
-    kubernetes_pod.enterprise_admin_cli,
+    kubernetes_pod_v1.enterprise_admin_cli,
     module.azure_storage
   ]
 }
@@ -303,7 +303,7 @@ resource "helm_release" "arcgis_enterprise" {
 module "update_dr_settings" {
   source        = "./modules/cli-command"
   namespace     = var.deployment_id
-  admin_cli_pod = kubernetes_pod.enterprise_admin_cli.metadata[0].name
+  admin_cli_pod = kubernetes_pod_v1.enterprise_admin_cli.metadata[0].name
   command = [
     "gis", "update-dr-settings",
     "--storage-class", var.staging_volume_class,
@@ -319,7 +319,7 @@ module "update_dr_settings" {
 module "register_azure_backup_store" {
   source        = "./modules/cli-command"
   namespace     = var.deployment_id
-  admin_cli_pod = kubernetes_pod.enterprise_admin_cli.metadata[0].name
+  admin_cli_pod = kubernetes_pod_v1.enterprise_admin_cli.metadata[0].name
   command = [
     "gis", "register-az-backup-store",
     "--store", local.backup_store,
